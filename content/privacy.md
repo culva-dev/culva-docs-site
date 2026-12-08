@@ -12,13 +12,13 @@ schema: WebPage
 
 **Effective date: December 4, 2026**
 
-This Privacy Policy explains how Veridical Tech, Inc. ("Veridical Tech," "we," "us," or "our") collects, uses, discloses, and protects information when you use Culva. This includes our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (the "Service").
+This Privacy Policy explains how Culva ("we," "us," or "our") collects, uses, discloses, and protects information when you use Culva. This includes our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (the "Service").
 
 ## 1. Scope and roles
 
 This policy covers information we process for our own business purposes, including account administration, billing, security, and support.
 
-When an organization uses the Service to process prompts, conversations, memories, evidence, or other content for its users, that organization generally decides why and how the content is processed. In that context, the organization is the controller or business. Veridical Tech is the processor or service provider, as applicable law defines those terms.
+When an organization uses the Service to process prompts, conversations, memories, evidence, or other content for its users, that organization generally decides why and how the content is processed. In that context, the organization is the controller or business. Culva is the processor or service provider, as applicable law defines those terms.
 
 ## 2. Information we collect
 
@@ -62,7 +62,7 @@ We use information to:
 - monitor reliability, prevent abuse, investigate incidents, and enforce our Terms of Service;
 - provide support and communicate about operational, security, billing, or product matters;
 - analyze and improve Service performance with operational and usage data; and
-- comply with law and protect the rights, safety, and integrity of customers, Veridical Tech, and others.
+- comply with law and protect the rights, safety, and integrity of customers, Culva, and others.
 
 Where applicable, our legal bases include contract performance, legitimate interests in operating and securing the Service, legal obligations, and consent when the law requires it.
 
@@ -102,7 +102,7 @@ We use administrative, technical, and organizational safeguards designed to prot
 
 ## 8. International data transfers
 
-Veridical Tech is based in the United States. We and our service providers may process information in the United States and other countries. Where required, we use recognized transfer mechanisms and contractual safeguards.
+Culva is based in the United States. We and our service providers may process information in the United States and other countries. Where required, we use recognized transfer mechanisms and contractual safeguards.
 
 ## 9. Your rights and choices
 
@@ -124,7 +124,7 @@ We may update this policy as the Service, our practices, or applicable law chang
 
 For privacy questions or requests, contact:
 
-**Veridical Tech, Inc.**<br>
+**Culva**<br>
 131 Continental Dr<br>
 Suite 305<br>
 Newark, DE 19713<br>

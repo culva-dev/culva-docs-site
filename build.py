@@ -34,7 +34,7 @@ NOT_FOUND_TEMPLATE = (ROOT / "templates" / "404.html").read_text(encoding="utf-8
 DIST = ROOT / "dist"
 SITE_URL = "https://docs.culva.dev"
 SITE_NAME = "Culva Documentation"
-SYSTEM_NAME = "StellarPath Memory Operating System"
+SYSTEM_NAME = "Culva"
 PRODUCT_NAME = "Culva"
 PRODUCT_VERSION = ""
 PRODUCT_RELEASE = PRODUCT_NAME
@@ -194,7 +194,7 @@ def structured_data(slug: str, metadata: dict[str, str], body_html: str) -> str:
             {
                 "@type": "Organization",
                 "@id": "https://culva.dev/#organization",
-                "name": "Veridical Tech, Inc.",
+                "name": "Culva",
                 "url": "https://culva.dev/",
             },
             {
@@ -335,9 +335,9 @@ def write_machine_files(pages: list[tuple[str, dict[str, str]]]) -> None:
     )
     (DIST / "llms.txt").write_text(
         "# Culva Documentation\n\n"
-        "> Official technical documentation for Culva OS, the StellarPath Memory Operating System.\n\n"
-        "Culva Ledger is the current production Culva OS product: a provider proxy with governed long-term memory for AI agents.\n"
-        "culva.dev is the official website and canonical public source of Culva OS. Culva is the approved short form of Culva OS, not a separate product or entity.\n\n"
+        "> Official technical documentation for Culva and Culva Ledger.\n\n"
+        "Culva Ledger is the current production Culva product: a provider proxy with governed long-term memory for AI agents.\n"
+        "culva.dev is the official website and canonical public source for Culva.\n\n"
         "## Primary pages\n\n"
         + "\n".join(
             f"- [{metadata['title']}]({canonical_url(slug)}): {metadata['description']}"

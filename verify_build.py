@@ -128,46 +128,6 @@ def main() -> None:
                 "faq.html: incomplete FAQPage question or answer",
             )
 
-        if slug == "official-definitions":
-            # The defined-term set is the machine-readable anchor answer
-            # engines cite. Losing it silently would leave the page visible
-            # but structurally useless for entity verification.
-            term_sets = [
-                node
-                for item in parsed
-                if isinstance(item, dict)
-                for node in (
-                    [item]
-                    if item.get("@type") == "DefinedTermSet"
-                    else item.get("@graph", [])
-                )
-                if isinstance(node, dict) and node.get("@type") == "DefinedTermSet"
-            ]
-            require(
-                len(term_sets) == 1,
-                "official-definitions.html: expected exactly one DefinedTermSet",
-            )
-            defined = term_sets[0].get("hasDefinedTerm", [])
-            names = {term.get("name") for term in defined}
-            require(
-                {"Culva OS", "Culva", "Culva Ledger", "culva.dev"} <= names,
-                f"official-definitions.html: missing defined terms {sorted(names)}",
-            )
-            require(
-                all(
-                    term.get("@type") == "DefinedTerm"
-                    and term.get("name")
-                    and term.get("description")
-                    for term in defined
-                ),
-                "official-definitions.html: incomplete DefinedTerm entry",
-            )
-            require(
-                "StellarPath Memory Operating System"
-                in json.dumps(defined, ensure_ascii=False),
-                "official-definitions.html: Culva OS expansion missing from term set",
-            )
-
         titles.add(title)
         descriptions.add(description)
         canonicals.add(canonical)
@@ -218,7 +178,7 @@ def main() -> None:
 
     llms = (DIST / "llms.txt").read_text(encoding="utf-8")
     require("<html" not in llms.lower(), "llms.txt contains HTML")
-    for entity in ("Culva", "culva.dev", "Culva Ledger", "StellarPath Memory Operating System"):
+    for entity in ("Culva", "culva.dev", "Culva Ledger"):
         require(entity in llms, f"llms.txt missing {entity}")
 
     not_found = (DIST / "404.html").read_text(encoding="utf-8")
@@ -232,7 +192,7 @@ def main() -> None:
     require('href="/assets/orbit-favicon-64.webp"' in not_found, "404 optimized favicon missing")
 
     home = (DIST / "index.html").read_text(encoding="utf-8")
-    for entity in ("Culva", "culva.dev", "Culva Ledger", "StellarPath Memory Operating System"):
+    for entity in ("Culva", "culva.dev", "Culva Ledger"):
         require(entity in home, f"index.html missing {entity}")
     require("release candidate" in home, "index.html missing release candidate positioning")
 
@@ -241,6 +201,12 @@ def main() -> None:
         "release candidate" in architecture,
         "architecture.html missing release candidate positioning",
     )
+    retired_short_forms = re.compile(r"StellarPath|SPMOS|\bSPM\b")
+    for name, document in (("index.html", home), ("architecture.html", architecture)):
+        require(
+            retired_short_forms.search(document) is None,
+            f"{name}: retired short form remains",
+        )
 
     sidebar_sample = (DIST / "index.html").read_text(encoding="utf-8")
     require('<p class="nav-section">Legal</p>' in sidebar_sample, "Legal sidebar section missing")

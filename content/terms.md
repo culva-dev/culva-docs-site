@@ -12,7 +12,7 @@ schema: WebPage
 
 **Effective date: August 21, 2026**
 
-These Terms of Service ("Terms") are an agreement between you and Veridical Tech, Inc. ("Veridical Tech," "we," "us," or "our"), a Delaware C corporation. They govern your access to and use of Culva, our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (collectively, the "Service").
+These Terms of Service ("Terms") are an agreement between you and Culva ("we," "us," or "our"). They govern your access to and use of Culva, our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (collectively, the "Service").
 
 By creating an account, accessing the Service, or using the Service on behalf of an organization, you agree to these Terms. If you use the Service for an organization, you represent that you have authority to bind it, and "you" includes that organization.
 
@@ -30,7 +30,7 @@ We may improve, modify, or discontinue parts of the Service. When a change mater
 
 "Customer Content" means prompts, conversations, source text, memory records, evidence, configuration, and other material you or your users submit to or generate through the Service.
 
-You retain your rights in Customer Content. You grant Veridical Tech a limited, non-exclusive license to host, copy, transmit, transform, and otherwise process Customer Content only as needed to provide, secure, support, and improve the Service, comply with law, and follow your authorized instructions.
+You retain your rights in Customer Content. You grant Culva a limited, non-exclusive license to host, copy, transmit, transform, and otherwise process Customer Content only as needed to provide, secure, support, and improve the Service, comply with law, and follow your authorized instructions.
 
 You are responsible for Customer Content and must have all rights, permissions, notices, and lawful bases needed to process it through the Service. You control memory-writing, retention, provider routing, and deletion instructions available through your account. You must not submit sensitive or regulated information unless your use is lawful and the Service and your plan are appropriate for that information.
 
@@ -67,7 +67,7 @@ We may change prices for future billing periods by providing advance notice. Fai
 
 ## 7. Intellectual property
 
-Veridical Tech and its licensors retain all rights in the Service, software, documentation, designs, trademarks, and related technology, excluding Customer Content. Except for the limited right to use the Service under these Terms, no rights are transferred to you.
+Culva and its licensors retain all rights in the Service, software, documentation, designs, trademarks, and related technology, excluding Customer Content. Except for the limited right to use the Service under these Terms, no rights are transferred to you.
 
 If you provide feedback, you grant us a worldwide, perpetual, irrevocable, royalty-free license to use it without restriction or obligation, provided we do not identify you as its source without permission.
 
@@ -95,7 +95,7 @@ EXCEPT FOR YOUR PAYMENT OBLIGATIONS, YOUR INFRINGEMENT OR MISAPPROPRIATION OF OU
 
 ## 12. Indemnification
 
-You will defend and indemnify Veridical Tech and its officers, directors, employees, and affiliates against third-party claims, damages, losses, liabilities, costs, and reasonable legal fees arising from your Customer Content, your use of the Service in violation of these Terms, or your violation of law or another person's rights. We will provide prompt notice and reasonable cooperation, and you may not settle a claim in a way that admits fault by or imposes obligations on Veridical Tech without our written consent.
+You will defend and indemnify Culva and its officers, directors, employees, and affiliates against third-party claims, damages, losses, liabilities, costs, and reasonable legal fees arising from your Customer Content, your use of the Service in violation of these Terms, or your violation of law or another person's rights. We will provide prompt notice and reasonable cooperation, and you may not settle a claim in a way that admits fault by or imposes obligations on Culva without our written consent.
 
 ## 13. Governing law and disputes
 
@@ -113,7 +113,7 @@ These Terms, together with any order form and policies expressly incorporated in
 
 Questions about these Terms may be sent to:
 
-**Veridical Tech, Inc.**<br>
+**Culva**<br>
 131 Continental Dr<br>
 Suite 305<br>
 Newark, DE 19713<br>

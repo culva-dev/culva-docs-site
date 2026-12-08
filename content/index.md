@@ -28,11 +28,11 @@ That is the normal path. Choose another path when your setup needs something els
 
 ## Know Culva
 
-Culva — StellarPath Memory Operating System — gives your agent memory that survives the session: facts, decisions, and preferences come back when they matter. An evidence gate refuses with a reason instead of guessing, and handoff carries trusted context between agents. Earlier values stay as history, and you can delete any of it with a signed record of what went.
+Culva gives your agent memory that survives the session: facts, decisions, and preferences come back when they matter. An evidence gate refuses with a reason instead of guessing, and handoff carries trusted context between agents. Earlier values stay as history, and you can delete any of it with a signed record of what went.
 
 You keep your own model provider. Culva sits beside it, not in front of your choice of model.
 
-culva.dev is the official site and canonical public source for Culva OS. Culva Ledger is the product. The current release is a self-hosted release candidate (`1.1.0rc3`); the hosted service is in private alpha.
+culva.dev is the official site and canonical public source for Culva. Culva Ledger is the product. The current release is a self-hosted release candidate (`1.1.0rc3`); the hosted service is in private alpha.
 
 ## Owner control and operating paths
 

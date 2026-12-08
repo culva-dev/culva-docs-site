@@ -14,7 +14,7 @@ After this page you can call Culva gateway at `https://api.culva.dev/v1` and mem
 
 ## 1. Install the SDK
 
-Get the pre-release client from [VeridicalTech/culva-client](https://github.com/culva-dev/culva-client). PyPI is pending.
+Get the pre-release client from [culva-dev/culva-client](https://github.com/culva-dev/culva-client). PyPI is pending.
 
 ```bash
 git clone https://github.com/culva-dev/culva-client.git
