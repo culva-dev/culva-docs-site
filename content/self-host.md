@@ -36,6 +36,13 @@ The API listens on host port `CULVA_PORT` (default `8790`). A checkout of the co
 
 All published host ports bind to `127.0.0.1`. This protects the default from direct network access, but it is not authentication. Do not publish `/local` through a proxy unless that proxy adds its own authentication.
 
+## See it work first
+
+`bin/culva-local demo` writes a fact, asks for it, asks a paraphrase with no
+shared term, asks an empty partition, then seals a handoff envelope and checks
+the seal offline. You get an answer with its source, two different refusals with
+their reasons, and a hash that stops verifying when one character changes.
+
 ## Use memory from the CLI
 
 ```bash
