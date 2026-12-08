@@ -10,7 +10,7 @@ schema: FAQPage
 
 # FAQ
 
-After this page you can answer the usual questions about connecting to `https://api.spmos.ai/mcp` and keeping memory clean.
+After this page you can answer the usual questions about connecting to `https://api.culva.dev/mcp` and keeping memory clean.
 
 ## Which integration should I choose?
 
@@ -126,7 +126,7 @@ Yes. MCP OAuth uses authorization-code exchange with PKCE S256. Dynamic registra
 
 ### How do I recover a forgotten password?
 
-Use **Forgot password?** on the sign-in page. The mail links to `app.spmos.ai`, the page asks you to continue, and only that click spends the token. A scanner that prefetches the link therefore cannot invalidate it. A second request inside 60 seconds is folded into the first. Links work in another browser or on a phone. Sign-up verification uses a six-digit code you can type instead of opening the link.
+Use **Forgot password?** on the sign-in page. The mail links to `app.culva.dev`, the page asks you to continue, and only that click spends the token. A scanner that prefetches the link therefore cannot invalidate it. A second request inside 60 seconds is folded into the first. Links work in another browser or on a phone. Sign-up verification uses a six-digit code you can type instead of opening the link.
 
 ### Are there rate limits on sign-in and recovery?
 

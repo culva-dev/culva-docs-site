@@ -10,11 +10,11 @@ schema: WebPage
 
 # Culva Documentation
 
-After this page you can connect your MCP client to Culva memory at `https://api.spmos.ai/mcp` and use five memory tools.
+After this page you can connect your MCP client to Culva memory at `https://api.culva.dev/mcp` and use five memory tools.
 
 ## Connect your MCP client
 
-Add `https://api.spmos.ai/mcp` to Codex, Claude Code, or any MCP client. Sign in once at `https://app.spmos.ai` to create a key. Your agent gets five tools: `remember`, `recall`, `read`, `delete`, and `status`.
+Add `https://api.culva.dev/mcp` to Codex, Claude Code, or any MCP client. Sign in once at `https://app.culva.dev` to create a key. Your agent gets five tools: `remember`, `recall`, `read`, `delete`, and `status`.
 
 That is the normal path. Choose another path when your setup needs something else.
 
@@ -22,7 +22,7 @@ That is the normal path. Choose another path when your setup needs something els
 
 | Path | Use it when |
 |---|---|
-| Hosted Provider Proxy | Point an OpenAI- or Anthropic-compatible app at `https://api.spmos.ai/v1` and let Culva forward the calls. Memory, smaller prompts, and receipts are applied in flight. |
+| Hosted Provider Proxy | Point an OpenAI- or Anthropic-compatible app at `https://api.culva.dev/v1` and let Culva forward the calls. Memory, smaller prompts, and receipts are applied in flight. |
 | Local Proxy | Use the same provider-compatible path while keeping the provider key on your machine. |
 | Capture or call memory directly | Use `culva-ingest` for sessions that already ran without an integration, or use `/v2` when a service needs to call memory directly instead of through MCP. |
 

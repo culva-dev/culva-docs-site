@@ -9,7 +9,7 @@ mode: reference
 
 # MCP tool reference
 
-After this page you can look up every parameter, scope and result field the Culva tools accept at `https://api.spmos.ai/mcp`.
+After this page you can look up every parameter, scope and result field the Culva tools accept at `https://api.culva.dev/mcp`.
 
 Connect a client first: [Connect an MCP client](mcp.html).
 

@@ -1,17 +1,46 @@
-/* Culva Docs — cold monochrome, aligned with the Culva design system. */
+/* Culva Docs — the gate drawing: paper, hairlines, one oxide accent.
+   Type is the same pair as the landing (geometric display, humanist text). */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/space-grotesk-latin.woff2") format("woff2");
+}
 
 :root {
-  --bg: #ffffff;
-  --fg: #0a0a0a;
-  --muted: #525252;
-  --faint: #666666;
-  --border: #e5e5e5;
-  --surface: #f7f7f7;
-  --code-bg: #0a0a0a;
-  --code-fg: #e5e5e5;
-  --focus: #155eef;
+  --bg: #f2efe8;
+  --fg: #12140f;
+  --muted: #5c6058;
+  --faint: #767a71;
+  --border: rgba(18, 20, 15, 0.14);
+  --border-strong: rgba(18, 20, 15, 0.34);
+  --surface: #f8f6f1;
+  --code-bg: #111310;
+  --code-fg: #ece9e2;
+  --accent: #b3321f;
+  --focus: #b3321f;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Noto Sans SC", "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0c0a;
+    --fg: #ece9e2;
+    --muted: #9aa096;
+    --faint: #8b9187;
+    --border: rgba(236, 233, 226, 0.16);
+    --border-strong: rgba(236, 233, 226, 0.38);
+    --surface: #111310;
+    --code-bg: #161915;
+    --code-fg: #ece9e2;
+    --accent: #e2603f;
+    --focus: #e2603f;
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -242,13 +271,15 @@ body {
 
 /* ---- typography ---- */
 h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
-h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 18px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 20px; }
 h2 {
-  font-size: 21px;
-  letter-spacing: -0.01em;
-  margin: 40px 0 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 44px 0 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-strong);
 }
 h2 a, h3 a {
   color: inherit;
@@ -260,13 +291,14 @@ h2 a:hover::after, h3 a:hover::after {
   color: var(--faint);
   font-weight: 400;
 }
-h3 { font-size: 16px; margin: 28px 0 8px; }
-p { margin: 12px 0; color: #262626; }
-a { color: var(--fg); text-underline-offset: 3px; }
+h3 { font-family: var(--display); font-size: 17px; letter-spacing: -0.01em; margin: 30px 0 8px; }
+p { margin: 12px 0; color: var(--fg); }
+a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+a:hover { text-decoration-color: var(--accent); }
 strong { font-weight: 600; }
 hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 
-ul, ol { padding-left: 22px; color: #262626; }
+ul, ol { padding-left: 22px; color: var(--fg); }
 li { margin: 5px 0; }
 li::marker { color: var(--faint); }
 
@@ -275,7 +307,7 @@ code {
   font-size: 0.86em;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 2px;
   padding: 1px 5px;
   overflow-wrap: anywhere;
 }
@@ -285,7 +317,8 @@ pre {
   max-width: 100%;
   background: var(--code-bg);
   color: var(--code-fg);
-  border-radius: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
   padding: 16px 68px 16px 18px;
   overflow-x: auto;
   font-size: 12.5px;

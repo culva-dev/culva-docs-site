@@ -9,7 +9,7 @@ mode: explanation
 
 # Review Culva security boundaries
 
-After this page you can check how `https://api.spmos.ai` protects keys, memory, traffic and deletion.
+After this page you can check how `https://api.culva.dev` protects keys, memory, traffic and deletion.
 
 ## Protect account access
 
@@ -36,13 +36,13 @@ Deletion cannot remove pre-existing backups, write-ahead logs, replicas, provide
 
 ## Review audit activity
 
-Use the console audit view for activity available to your account. For a scoped export, contact [contact@spmos.ai](mailto:contact@spmos.ai) with the time window and event types. Do not send passwords, API keys, provider credentials, or personal data.
+Use the console audit view for activity available to your account. For a scoped export, contact [contact@culva.dev](mailto:contact@culva.dev) with the time window and event types. Do not send passwords, API keys, provider credentials, or personal data.
 
 Audit reads support timestamp bounds and an event-ID cursor. A checksum can show that an exported file matches its manifest, but it does not prove server signature, completeness, or backup status. Confirm availability, retention, and delivery for the account and period you need.
 
 ## Report a security issue
 
-Do not report secrets or exploit details publicly. Email [contact@spmos.ai](mailto:contact@spmos.ai) with the affected surface, reproducible impact, and a safe way to coordinate evidence.
+Do not report secrets or exploit details publicly. Email [contact@culva.dev](mailto:contact@culva.dev) with the affected surface, reproducible impact, and a safe way to coordinate evidence.
 
 ## Next
 

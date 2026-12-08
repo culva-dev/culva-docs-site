@@ -9,7 +9,7 @@ mode: reference
 
 # Plans & quotas
 
-After this page you can check your limits and charges in Billing at `https://app.spmos.ai`.
+After this page you can check your limits and charges in Billing at `https://app.culva.dev`.
 
 ## Compare plans
 
@@ -46,7 +46,7 @@ Starter and Growth include 5,000 and 50,000 recalls per month. Extra recalls cos
 
 A paid plan remains active through its period end. If renewal fails, Stripe retries for 3 days; then the account returns to Free. Manually provisioned Enterprise accounts have no period end and do not expire automatically. Manual Starter or Growth grants require an expiry date; without one, the account is treated as Free.
 
-If checkout or plan changes are disabled, no billing mutation is attempted. Contact [contact@spmos.ai](mailto:contact@spmos.ai). Enterprise terms are reviewed individually.
+If checkout or plan changes are disabled, no billing mutation is attempted. Contact [contact@culva.dev](mailto:contact@culva.dev). Enterprise terms are reviewed individually.
 
 ## Count memory writes
 

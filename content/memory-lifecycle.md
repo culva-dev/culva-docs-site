@@ -21,7 +21,7 @@ Use this owner-controlled loop when saved memory is wrong, useful, or ready to s
 6. **Recall** verified lessons when you need approved guidance.
 7. **Commit and distill** a finished session when it contains reusable knowledge.
 
-These routes use `https://api.spmos.ai`. Send API authorization as required by your client. The examples show request bodies only.
+These routes use `https://api.culva.dev`. Send API authorization as required by your client. The examples show request bodies only.
 
 ## 1. Correct a source
 

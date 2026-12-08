@@ -9,7 +9,7 @@ mode: explanation
 
 # Bring your own provider
 
-After this page you can point `https://api.spmos.ai/v1` at your own provider with a credential, API style and model.
+After this page you can point `https://api.culva.dev/v1` at your own provider with a credential, API style and model.
 
 ## Choose credential custody
 

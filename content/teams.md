@@ -14,7 +14,7 @@ Use these endpoints when several agents share a case and need a small amount of 
 All examples use the hosted API:
 
 ```text
-https://api.spmos.ai
+https://api.culva.dev
 ```
 
 Send an Culva bearer key with each request:
@@ -28,7 +28,7 @@ Authorization: Bearer culva_live_...
 Create a team with a name:
 
 ```bash
-curl -X POST https://api.spmos.ai/v2/teams \
+curl -X POST https://api.culva.dev/v2/teams \
   -H 'Authorization: Bearer culva_live_...' \
   -H 'Content-Type: application/json' \
   -d '{"name":"Release review"}'
@@ -72,7 +72,7 @@ registered partitions cannot issue a key (`409 TEAM_HAS_NO_PARTITIONS`).
 A worker can report its current state with `POST /v2/agents/{actor_id}/heartbeat`:
 
 ```bash
-curl -X POST https://api.spmos.ai/v2/agents/agent-reviewer/heartbeat \
+curl -X POST https://api.culva.dev/v2/agents/agent-reviewer/heartbeat \
   -H 'Authorization: Bearer culva_live_...' \
   -H 'Content-Type: application/json' \
   -d '{"status":"working"}'

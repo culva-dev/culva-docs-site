@@ -32,13 +32,13 @@ CONTENT = ROOT / "content"
 TEMPLATE = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
 NOT_FOUND_TEMPLATE = (ROOT / "templates" / "404.html").read_text(encoding="utf-8")
 DIST = ROOT / "dist"
-SITE_URL = "https://docs.spmos.ai"
+SITE_URL = "https://docs.culva.dev"
 SITE_NAME = "Culva Documentation"
 SYSTEM_NAME = "StellarPath Memory Operating System"
 PRODUCT_NAME = "Culva"
 PRODUCT_VERSION = ""
 PRODUCT_RELEASE = PRODUCT_NAME
-SOCIAL_IMAGE = "https://docs.spmos.ai/assets/orbit-light-transparent.png"
+SOCIAL_IMAGE = "https://docs.culva.dev/assets/orbit-light-transparent.png"
 # Brand images are vendored here so the docs site builds without the console
 # checkout next to it.
 WEB_PUBLIC = ROOT / "assets" / "logo"
@@ -161,7 +161,7 @@ def structured_data(slug: str, metadata: dict[str, str], body_html: str) -> str:
         "dateModified": metadata["updated"],
         "inLanguage": "en",
         "isPartOf": {"@id": f"{SITE_URL}/#website"},
-        "publisher": {"@id": "https://spmos.ai/#organization"},
+        "publisher": {"@id": "https://culva.dev/#organization"},
         "about": metadata["applies_to"],
     }
     if page_type == "TechArticle":
@@ -193,16 +193,16 @@ def structured_data(slug: str, metadata: dict[str, str], body_html: str) -> str:
         "@graph": [
             {
                 "@type": "Organization",
-                "@id": "https://spmos.ai/#organization",
+                "@id": "https://culva.dev/#organization",
                 "name": "Veridical Tech, Inc.",
-                "url": "https://spmos.ai/",
+                "url": "https://culva.dev/",
             },
             {
                 "@type": "WebSite",
                 "@id": f"{SITE_URL}/#website",
                 "url": f"{SITE_URL}/",
                 "name": SITE_NAME,
-                "publisher": {"@id": "https://spmos.ai/#organization"},
+                "publisher": {"@id": "https://culva.dev/#organization"},
                 "inLanguage": "en",
             },
             page,
@@ -313,7 +313,7 @@ def write_machine_files(pages: list[tuple[str, dict[str, str]]]) -> None:
     )
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\n\nSitemap: https://docs.spmos.ai/sitemap.xml\n",
+        "User-agent: *\nAllow: /\n\nSitemap: https://docs.culva.dev/sitemap.xml\n",
         encoding="utf-8",
     )
     (DIST / "_headers").write_text(

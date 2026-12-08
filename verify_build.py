@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
-SITE_URL = "https://docs.spmos.ai"
+SITE_URL = "https://docs.culva.dev"
 
 sys.path.insert(0, str(ROOT))
 from build import FAQ_SECTION  # noqa: E402
@@ -186,7 +186,7 @@ def main() -> None:
 
     robots = (DIST / "robots.txt").read_text(encoding="utf-8")
     require("<html" not in robots.lower(), "robots.txt contains HTML")
-    require("Sitemap: https://docs.spmos.ai/sitemap.xml" in robots, "robots.txt sitemap missing")
+    require("Sitemap: https://docs.culva.dev/sitemap.xml" in robots, "robots.txt sitemap missing")
 
     headers = (DIST / "_headers").read_text(encoding="utf-8")
     require(

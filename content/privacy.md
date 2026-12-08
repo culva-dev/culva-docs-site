@@ -108,7 +108,7 @@ Veridical Tech is based in the United States. We and our service providers may p
 
 Depending on where you live, you may have rights to request access to, correction of, deletion of, or a copy of certain personal information. You may also have rights to object to or restrict processing, withdraw consent, or appeal a privacy decision.
 
-Account and organization administrators can manage some information through the Service. To exercise other rights, contact [contact@spmos.ai](mailto:contact@spmos.ai). We may verify your identity and authority before acting. If we process your information for an organization, we may direct your request to that organization.
+Account and organization administrators can manage some information through the Service. To exercise other rights, contact [contact@culva.dev](mailto:contact@culva.dev). We may verify your identity and authority before acting. If we process your information for an organization, we may direct your request to that organization.
 
 Residents of the European Economic Area or United Kingdom may complain to their local data protection authority. California residents may request the categories and specific pieces of personal information we collect, correction or deletion of eligible information, and information about disclosures, without unlawful discrimination. We do not sell personal information or share it for cross-context behavioral advertising.
 
@@ -129,7 +129,7 @@ For privacy questions or requests, contact:
 Suite 305<br>
 Newark, DE 19713<br>
 United States<br>
-[contact@spmos.ai](mailto:contact@spmos.ai)
+[contact@culva.dev](mailto:contact@culva.dev)
 
 ## Next
 

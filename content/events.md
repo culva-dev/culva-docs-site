@@ -16,7 +16,7 @@ Use lifecycle webhooks when another system must react to memory changes without 
 The event API uses the `audit` scope. Register a destination with `POST /v2/events/subscriptions`:
 
 ```bash
-curl https://api.spmos.ai/v2/events/subscriptions \
+curl https://api.culva.dev/v2/events/subscriptions \
   -H "Authorization: Bearer $CULVA_API_KEY" \
   -H 'Content-Type: application/json' \
   -d "{\"url\":\"$WEBHOOK_URL\",\"events\":[\"source.accepted\",\"source.purged\"]}"

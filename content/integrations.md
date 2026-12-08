@@ -9,7 +9,7 @@ mode: explanation
 
 # Choose an integration
 
-After this page you can pick between `https://api.spmos.ai/mcp` and `https://api.spmos.ai/v1` for your setup.
+After this page you can pick between `https://api.culva.dev/mcp` and `https://api.culva.dev/v1` for your setup.
 
 ## Compare the paths
 

@@ -9,7 +9,7 @@ mode: explanation
 
 # Understand your memory
 
-After this page you can save, recall and delete memory through the MCP tools at `https://api.spmos.ai/mcp`.
+After this page you can save, recall and delete memory through the MCP tools at `https://api.culva.dev/mcp`.
 
 ## Save memory
 
@@ -67,7 +67,7 @@ A source can be edited in place while its previous text remains available as a v
 
 ## Verify
 
-Watch the same thing in the console: [Stored memories](https://app.spmos.ai/sources) — sign in with the same account.
+Watch the same thing in the console: [Stored memories](https://app.culva.dev/sources) — sign in with the same account.
 
 Repeat `delete` for the same memory.
 

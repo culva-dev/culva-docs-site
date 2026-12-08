@@ -30,7 +30,7 @@ The package name is `@culva/culva-client`. Do not use `npm install @culva/culva-
 import { CulvaClient } from '@culva/culva-client';
 
 const culva = new CulvaClient({
-  baseUrl: 'https://api.spmos.ai',
+  baseUrl: 'https://api.culva.dev',
   apiKey: process.env.CULVA_API_KEY!,
 });
 

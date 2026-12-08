@@ -9,7 +9,7 @@ mode: reference
 
 # How Culva works
 
-After this page, you can trace requests through the Culva memory service at `api.spmos.ai` and choose where credentials stay.
+After this page, you can trace requests through the Culva memory service at `api.culva.dev` and choose where credentials stay.
 
 ## Trace request paths
 
@@ -17,7 +17,7 @@ Culva stores eligible text in hosted memory, recalls it, and can shorten history
 
 ```
 Hosted Provider Proxy
-client -> api.spmos.ai -> memory lookup -> your provider
+client -> api.culva.dev -> memory lookup -> your provider
                          | receipts + eligible saved text
                          v
                     hosted Culva memory service
@@ -28,18 +28,18 @@ client -> 127.0.0.1 Local Proxy -> your provider
               +---- memory lookup + eligible saving ----> hosted Culva memory service
 
 MCP
-agent -> api.spmos.ai/mcp -> hosted Culva memory service
+agent -> api.culva.dev/mcp -> hosted Culva memory service
 
 Data plane
-your service -> api.spmos.ai/v2 -> hosted Culva memory service
+your service -> api.culva.dev/v2 -> hosted Culva memory service
 
 Transcript capture
-transcripts on disk -> culva-ingest -> api.spmos.ai/v2 -> hosted Culva memory service
+transcripts on disk -> culva-ingest -> api.culva.dev/v2 -> hosted Culva memory service
 ```
 
 Every path shares hosted memory. Only a proxy can compress model traffic. The Local Proxy keeps your key local while memory stays hosted. Receipts are records of requests and saved text.
 
-The Console at `app.spmos.ai` manages sign-in, keys, providers, billing, usage, memories, and deletion. The Request service at `api.spmos.ai` handles authentication, limits, lookup, forwarding, MCP, and receipts. Existing Culva keys work if the Console is unavailable.
+The Console at `app.culva.dev` manages sign-in, keys, providers, billing, usage, memories, and deletion. The Request service at `api.culva.dev` handles authentication, limits, lookup, forwarding, MCP, and receipts. Existing Culva keys work if the Console is unavailable.
 
 ## Understand memory and compression
 

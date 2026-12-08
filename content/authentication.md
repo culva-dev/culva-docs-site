@@ -9,7 +9,7 @@ applies_to: Culva Ledger
 
 # Create and scope an API key
 
-After this page you can configure a scoped API key for Culva endpoints such as `https://api.spmos.ai/v1`.
+After this page you can configure a scoped API key for Culva endpoints such as `https://api.culva.dev/v1`.
 
 Prerequisite: Open the Culva Console to create a key.
 
@@ -80,12 +80,12 @@ OAuth does not grant a console session or provider keys. Console sign-in support
 
 ## Sign-in and password recovery
 
-Console sign-in is at `https://app.spmos.ai/auth`. Email sign-up sends a six-digit code; enter it on the verification screen. The same mail also carries a link, and either path verifies the address.
+Console sign-in is at `https://app.culva.dev/auth`. Email sign-up sends a six-digit code; enter it on the verification screen. The same mail also carries a link, and either path verifies the address.
 
 For a forgotten password, request a reset with the console form or directly:
 
 ```bash
-curl -fsS -X POST https://api.spmos.ai/v2/auth/recovery \
+curl -fsS -X POST https://api.culva.dev/v2/auth/recovery \
   -H 'content-type: application/json' \
   -d '{"email":"you@example.com"}'
 ```
@@ -112,10 +112,10 @@ Cross-origin browser calls are allowed only for origins the operator lists in `C
 
 ## Verify
 
-Watch the same thing in the console: [Manage keys](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Manage keys](https://app.culva.dev/api) — sign in with the same account.
 
 ```bash
-curl -fsS -o /dev/null -w '%{http_code}\n' https://api.spmos.ai/health
+curl -fsS -o /dev/null -w '%{http_code}\n' https://api.culva.dev/health
 ```
 
 Expected: `200`.

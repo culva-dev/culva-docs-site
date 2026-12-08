@@ -9,13 +9,13 @@ mode: tutorial
 
 # Connect your agent to Culva memory
 
-After this page you can save and recall a fact through the Hosted Provider Proxy at `https://api.spmos.ai/v1`.
+After this page you can save and recall a fact through the Hosted Provider Proxy at `https://api.culva.dev/v1`.
 
 Prerequisite: Create an Culva API key with `memory:read`, `memory:write`, and `gateway:invoke`.
 
 ## 1. Create a key
 
-Sign in at `https://app.spmos.ai`, open **API Keys**, and create a key. It is shown once.
+Sign in at `https://app.culva.dev`, open **API Keys**, and create a key. It is shown once.
 
 Add `memory:delete` only if the agent should delete memories. For one key across several end users, add `memory:partition` and send a stable `user_partition` value, which separates users' memories.
 
@@ -27,7 +27,7 @@ In the console, open **Settings → Providers**, add your provider and models, t
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.spmos.ai/v1",
+    base_url="https://api.culva.dev/v1",
     api_key="culva_live_...",
 )
 
@@ -59,7 +59,7 @@ Call `status` with `{"source_ids":["docs-smoke-20261020-01"]}` until that source
 The conformance probe does the same round trip, checks the verdicts, and cleans up:
 
 ```bash
-curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
+curl -fsSLO https://docs.culva.dev/assets/mcp-conformance.py
 export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py
 ```
@@ -72,12 +72,12 @@ You see token savings only when older exchanges are stored as sources and left o
 
 ## Verify
 
-Watch the same thing in the console: [Connect a client](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Connect a client](https://app.culva.dev/api) — sign in with the same account.
 
 Run the conformance check:
 
 ```bash
-curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
+curl -fsSLO https://docs.culva.dev/assets/mcp-conformance.py
 export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py
 ```

@@ -118,7 +118,7 @@ Questions about these Terms may be sent to:
 Suite 305<br>
 Newark, DE 19713<br>
 United States<br>
-[contact@spmos.ai](mailto:contact@spmos.ai)
+[contact@culva.dev](mailto:contact@culva.dev)
 
 ## Next
 

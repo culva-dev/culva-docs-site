@@ -9,7 +9,7 @@ mode: reference
 
 # Data plane API
 
-After this page, you can call the data plane API at `https://api.spmos.ai` with an API key to manage memory.
+After this page, you can call the data plane API at `https://api.culva.dev` with an API key to manage memory.
 
 ## Authenticate
 
@@ -54,14 +54,14 @@ Request receipts are a proxy feature. See [Provider Proxy API](proxy-api.html).
 ## Save and recall
 
 ```bash
-curl -sS https://api.spmos.ai/v2/ingest \
+curl -sS https://api.culva.dev/v2/ingest \
   -H "Authorization: Bearer $CULVA_API_KEY" \
   -H "content-type: application/json" \
   -d '{"text":"The staging deploy window is Thursday 14:00 UTC.","source_id":"runbook-1"}'
 ```
 
 ```bash
-curl -sS https://api.spmos.ai/v2/recall \
+curl -sS https://api.culva.dev/v2/recall \
   -H "Authorization: Bearer $CULVA_API_KEY" \
   -H "content-type: application/json" \
   -d '{"query":"When is the staging deploy window?","top_k":3}'
@@ -116,10 +116,10 @@ See [Provider Proxy API](proxy-api.html#handle-errors-and-check-health) for HTTP
 
 ## Verify
 
-Watch the same thing in the console: [Connect a client](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Connect a client](https://app.culva.dev/api) — sign in with the same account.
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://api.spmos.ai/v2/stats
+curl -sS -o /dev/null -w '%{http_code}\n' https://api.culva.dev/v2/stats
 ```
 
 Expected: `401` when no API key is sent.

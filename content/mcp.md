@@ -9,7 +9,7 @@ mode: how-to
 
 # Connect an MCP client
 
-After this page, you can connect your MCP client to Culva at `https://api.spmos.ai/mcp` and verify memory operations.
+After this page, you can connect your MCP client to Culva at `https://api.culva.dev/mcp` and verify memory operations.
 
 Prerequisite: Keep an Culva API key available and store it outside committed configuration.
 
@@ -18,7 +18,7 @@ Prerequisite: Keep an Culva API key available and store it outside committed con
 Use the endpoint and bearer token with your MCP client:
 
 ```text
-https://api.spmos.ai/mcp
+https://api.culva.dev/mcp
 Authorization: Bearer culva_live_...
 ```
 
@@ -34,7 +34,7 @@ Then add the server:
 
 ```toml
 [mcp_servers.culva]
-url = "https://api.spmos.ai/mcp"
+url = "https://api.culva.dev/mcp"
 bearer_token_env_var = "CULVA_API_KEY"
 ```
 
@@ -44,7 +44,7 @@ Claude Code and generic MCP JSON use this configuration:
 {
   "mcpServers": {
     "culva": {
-      "url": "https://api.spmos.ai/mcp",
+      "url": "https://api.culva.dev/mcp",
       "headers": {
         "Authorization": "Bearer culva_live_..."
       }
@@ -73,12 +73,12 @@ Reusing a deleted `source_id` returns `409 SOURCE_ID_PURGED` until you clear mem
 
 ## Verify
 
-Watch the same thing in the console: [Connect a client](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Connect a client](https://app.culva.dev/api) — sign in with the same account.
 
 Run the conformance probe with your own key. It writes a canary in an isolated partition, exercises the whole tool surface, checks the verdict rules, and cleans up:
 
 ```bash
-curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
+curl -fsSLO https://docs.culva.dev/assets/mcp-conformance.py
 export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py           # scorecard
 python3 mcp-conformance.py --json    # CI output, exits 1 on a break

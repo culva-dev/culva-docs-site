@@ -9,11 +9,11 @@ mode: reference
 
 # Provider Proxy API
 
-After this page you can send requests through `https://api.spmos.ai` in your provider's dialect and read the receipts it returns.
+After this page you can send requests through `https://api.culva.dev` in your provider's dialect and read the receipts it returns.
 
 ## Use an endpoint
 
-Send to the Base URL `https://api.spmos.ai` with `Authorization: Bearer culva_live_...`. Anthropic clients may put the same key in `x-api-key`.
+Send to the Base URL `https://api.culva.dev` with `Authorization: Bearer culva_live_...`. Anthropic clients may put the same key in `x-api-key`.
 
 | Endpoint | Dialect |
 |----------|---------|
@@ -109,7 +109,7 @@ Health probes: `GET /health`, `GET /livez`, and `GET /readyz`.
 ## Verify
 
 ```bash
-curl -fsS -o /dev/null -w '%{http_code}\n' https://api.spmos.ai/health
+curl -fsS -o /dev/null -w '%{http_code}\n' https://api.culva.dev/health
 ```
 
 Expected: `200`.

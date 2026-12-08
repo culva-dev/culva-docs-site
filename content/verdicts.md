@@ -10,7 +10,7 @@ mode: reference
 
 # Interpret recall verdicts
 
-After this page you can read the `evidence_decision` object that `https://api.spmos.ai/v2/recall` returns.
+After this page you can read the `evidence_decision` object that `https://api.culva.dev/v2/recall` returns.
 
 Prerequisite: Save a recall response as `response.json`.
 

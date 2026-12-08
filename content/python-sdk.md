@@ -10,7 +10,7 @@ mode: how-to
 
 # Install and use the Python SDK
 
-After this page you can call Culva gateway at `https://api.spmos.ai/v1` and memory at `https://api.spmos.ai/mcp` with the Python SDK.
+After this page you can call Culva gateway at `https://api.culva.dev/v1` and memory at `https://api.culva.dev/mcp` with the Python SDK.
 
 ## 1. Install the SDK
 
@@ -35,7 +35,7 @@ from culva_client import patch_openai
 client = patch_openai(
     OpenAI(api_key="sk-upstream"),
     api_key="culva_live_...",
-    base_url="https://api.spmos.ai",
+    base_url="https://api.culva.dev",
 )
 
 reply = client.chat.completions.create(
@@ -53,7 +53,7 @@ from culva_client import patch_anthropic
 client = patch_anthropic(
     Anthropic(api_key="sk-ant-upstream"),
     api_key="culva_live_...",
-    base_url="https://api.spmos.ai",
+    base_url="https://api.culva.dev",
 )
 
 reply = client.messages.create(
@@ -63,7 +63,7 @@ reply = client.messages.create(
 )
 ```
 
-Both `https://api.spmos.ai` and `https://api.spmos.ai/v1` work. Provider keys are not forwarded.
+Both `https://api.culva.dev` and `https://api.culva.dev/v1` work. Provider keys are not forwarded.
 
 ## 3. Configure one-line OpenAI setup
 
@@ -71,7 +71,7 @@ Set the gateway URL and Culva key in the environment.
 
 ```bash
 export CULVA_API_KEY=culva_live_...
-export CULVA_GATEWAY_URL=https://api.spmos.ai
+export CULVA_GATEWAY_URL=https://api.culva.dev
 ```
 
 Then build the client from the environment:
@@ -109,7 +109,7 @@ import asyncio
 from culva_client import AsyncCulvaMemoryClient, CulvaConfig
 
 async def main() -> None:
-    config = CulvaConfig(api_key="culva_live_...", mcp_url="https://api.spmos.ai/mcp")
+    config = CulvaConfig(api_key="culva_live_...", mcp_url="https://api.culva.dev/mcp")
     async with AsyncCulvaMemoryClient(config) as memory:
         await memory.remember(
             text="The docs-smoke project deploys on Fridays at 16:00 UTC.",
@@ -148,7 +148,7 @@ The client also exposes exports, receipts, lifecycle events, and evidence verifi
 
 ## Verify
 
-Watch the same thing in the console: [Manage keys](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Manage keys](https://app.culva.dev/api) — sign in with the same account.
 
 Run the evidence-token check after supplying the token and `published_keys`.
 

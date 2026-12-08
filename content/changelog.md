@@ -9,7 +9,7 @@ mode: reference
 
 # Changelog
 
-After this page you can look up dated changes to `https://api.spmos.ai` and the console. Historical entries describe the behavior announced at the time, not a current performance guarantee.
+After this page you can look up dated changes to `https://api.culva.dev` and the console. Historical entries describe the behavior announced at the time, not a current performance guarantee.
 
 ## 2026-12-05 — Recovery links that survive scanners, and edge limits
 
@@ -39,7 +39,7 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
 ## 2026-11-29
 
 - **The data plane is public.** `/v2/ingest`, `/v2/recall`, `/v2/sources/read`,
-  `/v2/purge` and the rest are reachable on `api.spmos.ai` with an API key. The
+  `/v2/purge` and the rest are reachable on `api.culva.dev` with an API key. The
   proxy is no longer the only way in. See [Data plane API](data-plane.html).
 - **Transcript capture.** `culva-ingest` reads the Claude Code and Codex
   transcripts already on disk, so a session that ran without an integration

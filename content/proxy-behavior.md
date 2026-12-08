@@ -10,7 +10,7 @@ schema: TechArticle
 
 # Understand proxy behavior and safety
 
-After this page you can predict how `https://api.spmos.ai/v1` handles recall and compression.
+After this page you can predict how `https://api.culva.dev/v1` handles recall and compression.
 
 Prerequisite: Use a proxy endpoint and a multi-turn chat with older exchanges available as searchable memory.
 
@@ -32,7 +32,7 @@ For provider-managed Responses state, send `previous_response_id`. A large reque
 
 ## Verify
 
-Watch the same thing in the console: [Recall playground](https://app.spmos.ai/recall) — sign in with the same account.
+Watch the same thing in the console: [Recall playground](https://app.culva.dev/recall) — sign in with the same account.
 
 Check the response from the path you ran for a recorded memory or continuity result.
 

@@ -1,6 +1,6 @@
-# Culva Documentation Site (docs.spmos.ai)
+# Culva Documentation Site (docs.culva.dev)
 
-> Hosts in this repository still read `spmos.ai` (api, app, docs): they are
+> Hosts in this repository still read `culva.dev` (api, app, docs): they are
 > the live deployment. They move to `culva.dev` once its DNS is delegated.
 
 
@@ -34,7 +34,7 @@ page metadata is missing. Verification checks unique metadata, self-canonicals,
 JSON-LD, the XML sitemap, text machine files, and the custom 404 document.
 
 Deploy target: Cloudflare Pages project `spmos-docs` (custom domain
-`docs.spmos.ai`), production branch `main`.
+`docs.culva.dev`), production branch `main`.
 
 Public product language is English-only. Operational hostnames, credentials,
 private network details, rollback paths, and internal-only benchmark artifacts

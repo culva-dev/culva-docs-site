@@ -26,7 +26,7 @@ Do not use `pip install culva-langchain` as a public registry install. The packa
 Set the connection and memory settings before starting your application:
 
 ```bash
-export CULVA_BASE_URL=https://api.spmos.ai
+export CULVA_BASE_URL=https://api.culva.dev
 export CULVA_API_KEY=your-culva-key
 export CULVA_USER_PARTITION=your-user
 export CULVA_MEMORY_TOP_K=6

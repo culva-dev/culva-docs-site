@@ -9,7 +9,7 @@ mode: how-to
 
 # Apply Culva memory practices
 
-After this page you can save, ask and verify memory through `https://api.spmos.ai/mcp` without wasting recall seats.
+After this page you can save, ask and verify memory through `https://api.culva.dev/mcp` without wasting recall seats.
 
 Prerequisite: Configure an MCP client or a compatible proxy.
 
@@ -116,7 +116,7 @@ For long-running agents, use reusable delegated keys only with the narrowest sco
 
 ## Verify
 
-Watch the same thing in the console: [Recall playground](https://app.spmos.ai/recall) — sign in with the same account.
+Watch the same thing in the console: [Recall playground](https://app.culva.dev/recall) — sign in with the same account.
 
 ```bash
 culva doctor

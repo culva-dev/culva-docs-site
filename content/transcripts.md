@@ -9,7 +9,7 @@ mode: how-to
 
 # Capture local transcripts
 
-After this page, you can save local Claude Code and Codex transcripts as Culva memory at `https://api.spmos.ai`.
+After this page, you can save local Claude Code and Codex transcripts as Culva memory at `https://api.culva.dev`.
 
 Prerequisite: Install the package and set `CULVA_API_KEY` before sending transcripts.
 
@@ -52,7 +52,7 @@ If a file shrinks or is replaced, the command starts again from the beginning. I
 | `--flush` | off | Also send the tail of a file still being written |
 | `--settle-seconds N` | `60` | How long a file must be quiet before its tail is sent |
 | `--state PATH` | `~/.local/state/culva/ingest-cursors.json` | Cursor file |
-| `--base-url URL` | `https://api.spmos.ai` | Data plane origin |
+| `--base-url URL` | `https://api.culva.dev` | Data plane origin |
 | `--token` | `$CULVA_API_KEY` | API key |
 
 For a long first backfill, use `--since-days` and `--max-windows` to bound the number of windows processed in one run. Each window is processed separately.
@@ -77,7 +77,7 @@ It does not send anything the agent did not already write to disk.
 
 ## Verify
 
-Watch the same thing in the console: [Stored memories](https://app.spmos.ai/sources) — sign in with the same account.
+Watch the same thing in the console: [Stored memories](https://app.culva.dev/sources) — sign in with the same account.
 
 ```bash
 culva-ingest --dry-run

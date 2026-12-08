@@ -28,7 +28,7 @@ Setup asks for provider and Culva URLs and keys, API style, optional headers or 
 
 ## Configure your client
 
-Use `127.0.0.1:8765` in these examples, or replace it with your address. Hosted memory uses `https://api.spmos.ai`. Protect `$CULVA_CONFIG_HOME`, `$XDG_CONFIG_HOME/culva`, or `~/.config/culva`.
+Use `127.0.0.1:8765` in these examples, or replace it with your address. Hosted memory uses `https://api.culva.dev`. Protect `$CULVA_CONFIG_HOME`, `$XDG_CONFIG_HOME/culva`, or `~/.config/culva`.
 
 Generate the Codex configuration and local client token.
 
@@ -82,7 +82,7 @@ No reduction on a short or new conversation is expected. Multiple providers need
 
 ## Verify
 
-Watch the same thing in the console: [Connect a client](https://app.spmos.ai/api) — sign in with the same account.
+Watch the same thing in the console: [Connect a client](https://app.culva.dev/api) — sign in with the same account.
 
 Check that the local health endpoint responds successfully.
 

@@ -30,7 +30,7 @@ The connector renders the template as source text. It sends the observation to C
 Set the required environment values before starting the service:
 
 ```bash
-export CULVA_BASE_URL=https://api.spmos.ai
+export CULVA_BASE_URL=https://api.culva.dev
 export CULVA_CONNECTOR_WRITE_KEY=your_reusable_ingest_key
 export CULVA_CONNECTOR_READ_KEY=your_reusable_recall_key
 export CULVA_CONNECTOR_SIGNING_KEY=your_pack_signing_key
