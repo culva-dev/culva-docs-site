@@ -1,9 +1,9 @@
 ---
 title: Teams, presence and hand-off
-description: Track team members, agent presence, case artifacts, and narrow delegation keys across an SPM work hand-off.
+description: Track team members, agent presence, case artifacts, and narrow delegation keys across an Culva work hand-off.
 published: 2026-12-04
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: how-to
 ---
 
@@ -17,10 +17,10 @@ All examples use the hosted API:
 https://api.spmos.ai
 ```
 
-Send an SPM bearer key with each request:
+Send an Culva bearer key with each request:
 
 ```text
-Authorization: Bearer spm_live_...
+Authorization: Bearer culva_live_...
 ```
 
 ## Create an informational team
@@ -29,7 +29,7 @@ Create a team with a name:
 
 ```bash
 curl -X POST https://api.spmos.ai/v2/teams \
-  -H 'Authorization: Bearer spm_live_...' \
+  -H 'Authorization: Bearer culva_live_...' \
   -H 'Content-Type: application/json' \
   -d '{"name":"Release review"}'
 ```
@@ -73,14 +73,14 @@ A worker can report its current state with `POST /v2/agents/{actor_id}/heartbeat
 
 ```bash
 curl -X POST https://api.spmos.ai/v2/agents/agent-reviewer/heartbeat \
-  -H 'Authorization: Bearer spm_live_...' \
+  -H 'Authorization: Bearer culva_live_...' \
   -H 'Content-Type: application/json' \
   -d '{"status":"working"}'
 ```
 
 The accepted statuses are `online`, `working`, `blocked`, and `idle`. List agents with `GET /v2/agents`. Each result includes `actor_id`, `status`, `last_seen`, and `stale`.
 
-SPM marks a record stale after 120 seconds without a heartbeat. Remove a finished agent with `DELETE /v2/agents/{actor_id}` (404 `UNKNOWN_AGENT` if it is already gone). Presence is file-backed in a shared directory, so it survives a restart and concurrent writers are serialized; it is still not a distributed registry, so do not use it as a source of truth for cross-process liveness or scheduling.
+Culva marks a record stale after 120 seconds without a heartbeat. Remove a finished agent with `DELETE /v2/agents/{actor_id}` (404 `UNKNOWN_AGENT` if it is already gone). Presence is file-backed in a shared directory, so it survives a restart and concurrent writers are serialized; it is still not a distributed registry, so do not use it as a source of truth for cross-process liveness or scheduling.
 
 ## Attach work to a case
 
@@ -90,7 +90,7 @@ Use `POST /v2/artifacts` to attach a produced file or note to a case:
 {
   "case": "release-2026-12",
   "partition": "team-release",
-  "uri": "https://github.com/VeridicalTech/example/pull/42",
+  "uri": "https://github.com/culva-dev/example/pull/42",
   "text": "Review notes and remaining risks."
 }
 ```
@@ -114,7 +114,7 @@ A lead can mint a narrower key with `POST /v2/keys/delegate`:
 
 The requested scopes must be a subset of the caller's scopes. `ttl_seconds` must be between 60 and 86,400. `depth` must be between 1 and 3. Binding a partition requires the `memory:partition` scope. Any well-formed partition name is accepted; a typo quietly creates a new empty partition.
 
-The returned token is narrower and expires at the returned `expires_at` time. SPM carries delegation depth in the job ID. A request that includes a scope the caller does not hold returns `403 SCOPE_NOT_HELD`. A delegation beyond the requested depth returns `409 DELEGATION_TOO_DEEP`.
+The returned token is narrower and expires at the returned `expires_at` time. Culva carries delegation depth in the job ID. A request that includes a scope the caller does not hold returns `403 SCOPE_NOT_HELD`. A delegation beyond the requested depth returns `409 DELEGATION_TOO_DEEP`.
 
 ## A practical hand-off
 
@@ -129,7 +129,7 @@ The agent card at `GET /.well-known/agent-card.json` advertises the agent name, 
 ## Limits to plan for
 
 - Team membership gates team-scoped keys and their partitions, but assigns no work.
-- SPM has no server-side assignment flow. The console can create teams, add members and register partitions; it does not hand out tasks.
+- Culva has no server-side assignment flow. The console can create teams, add members and register partitions; it does not hand out tasks.
 - Presence is local to one API process and becomes stale after 120 seconds.
 - A delegate can use only scopes already held by its caller.
 - Partition binding does not replace your application's end-user authorization.

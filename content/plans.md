@@ -1,9 +1,9 @@
 ---
 title: Plans & quotas
-description: SPM memory-plan allowances, request and storage limits, billing boundaries, provider charges, and no-automatic-overage behavior.
+description: Culva memory-plan allowances, request and storage limits, billing boundaries, provider charges, and no-automatic-overage behavior.
 published: 2026-08-19
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: reference
 ---
 
@@ -27,7 +27,7 @@ Confirm price and availability in **Billing** before buying.
 
 ## Check limits
 
-- Requests above the rate limit return [`429`](proxy-api.html#handle-errors-and-check-health). If SPM cannot verify the limit, it blocks the request and returns `503 [`RATE_LIMITER_UNAVAILABLE`](proxy-api.html#handle-errors-and-check-health).
+- Requests above the rate limit return [`429`](proxy-api.html#handle-errors-and-check-health). If Culva cannot verify the limit, it blocks the request and returns `503 [`RATE_LIMITER_UNAVAILABLE`](proxy-api.html#handle-errors-and-check-health).
 - Writes above the monthly allowance return `429` until the period resets or you upgrade.
 - New sources are rejected at the stored-memory ceiling. Purging sources frees capacity immediately.
 - Creating a provider channel above the allowance is rejected in the console. Revoking one frees its slot and removes the channel and keys from console lists.

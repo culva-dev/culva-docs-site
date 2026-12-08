@@ -1,9 +1,9 @@
 ---
 title: Privacy Policy
-description: Privacy policy for SPMOS.ai and SPM services, including account, model traffic, memory, provider, billing, retention, and user-rights boundaries.
+description: Privacy policy for culva.dev and Culva services, including account, model traffic, memory, provider, billing, retention, and user-rights boundaries.
 published: 2026-08-20
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: reference
 schema: WebPage
 ---
@@ -12,7 +12,7 @@ schema: WebPage
 
 **Effective date: December 4, 2026**
 
-This Privacy Policy explains how Veridical Tech, Inc. ("Veridical Tech," "we," "us," or "our") collects, uses, discloses, and protects information when you use SPM. This includes our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (the "Service").
+This Privacy Policy explains how Veridical Tech, Inc. ("Veridical Tech," "we," "us," or "our") collects, uses, discloses, and protects information when you use Culva. This includes our websites, documentation, console, hosted APIs, MCP server, optional Local Proxy software, and related services (the "Service").
 
 ## 1. Scope and roles
 
@@ -36,7 +36,7 @@ We process information submitted to the Service. This may include prompts, conve
 
 If you connect an external AI model provider or another integration through the hosted Provider Proxy, we process the configuration and credentials needed to operate that connection. Hosted provider credentials are stored in a protected vault. The Service does not return them or intentionally write them into memory records.
 
-With Local Proxy, the upstream provider credential stays in its protected local configuration and goes directly to the provider. Local Proxy still sends recall queries and eligible memory content to hosted SPM according to your selected memory mode.
+With Local Proxy, the upstream provider credential stays in its protected local configuration and goes directly to the provider. Local Proxy still sends recall queries and eligible memory content to hosted Culva according to your selected memory mode.
 
 ### Usage, audit, and technical information
 
@@ -88,7 +88,7 @@ You hold these controls today. This section describes current behavior, not a le
 - **Import conflicts:** `POST /v2/import` verifies the checksum before importing. It re-tags source IDs to avoid collisions. With `conflict: skip`, an existing re-tagged ID is left alone. With `conflict: version`, the source is imported again instead of skipped.
 - **Purge receipts:** `POST /v2/purge` purges one source and returns a signed receipt payload. A successful purge removes the affected data from active systems and records the deletion result.
 - **Read tokens:** Read tokens are signed and bound to the requesting principal and live source. They last about 300 seconds by default. A read request accepts at most 32 tokens.
-- **Lifecycle webhooks:** You can subscribe an endpoint to memory lifecycle events. Webhook bodies contain an event ID, event type, creation time, and event payload. SPM sends `application/json` with `x-spm-event`, `x-spm-event-id`, and an HMAC signature in `x-spm-signature`. Supported events include source acceptance, duplicates, purges, refused recalls, partition wipes, and imports. Delivery retries after network errors, server errors, and `429` responses.
+- **Lifecycle webhooks:** You can subscribe an endpoint to memory lifecycle events. Webhook bodies contain an event ID, event type, creation time, and event payload. Culva sends `application/json` with `x-culva-event`, `x-culva-event-id`, and an HMAC signature in `x-culva-signature`. Supported events include source acceptance, duplicates, purges, refused recalls, partition wipes, and imports. Delivery retries after network errors, server errors, and `429` responses.
 
 ## 6. Data retention and deletion
 

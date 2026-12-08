@@ -1,9 +1,9 @@
 ---
 title: Data plane API
-description: Call SPM memory directly from your own service — ingest, gated recall, evidence reads, purge and audit — with an API key.
+description: Call Culva memory directly from your own service — ingest, gated recall, evidence reads, purge and audit — with an API key.
 published: 2026-11-29
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: reference
 ---
 
@@ -16,7 +16,7 @@ After this page, you can call the data plane API at `https://api.spmos.ai` with 
 Send your API key as a bearer token.
 
 ```text
-Authorization: Bearer spm_live_...
+Authorization: Bearer culva_live_...
 ```
 
 Scopes apply per endpoint:
@@ -55,14 +55,14 @@ Request receipts are a proxy feature. See [Provider Proxy API](proxy-api.html).
 
 ```bash
 curl -sS https://api.spmos.ai/v2/ingest \
-  -H "Authorization: Bearer $SPM_API_KEY" \
+  -H "Authorization: Bearer $CULVA_API_KEY" \
   -H "content-type: application/json" \
   -d '{"text":"The staging deploy window is Thursday 14:00 UTC.","source_id":"runbook-1"}'
 ```
 
 ```bash
 curl -sS https://api.spmos.ai/v2/recall \
-  -H "Authorization: Bearer $SPM_API_KEY" \
+  -H "Authorization: Bearer $CULVA_API_KEY" \
   -H "content-type: application/json" \
   -d '{"query":"When is the staging deploy window?","top_k":3}'
 ```
@@ -87,7 +87,7 @@ Every recall and deletion certificate includes a `provenance_receipt`. It record
 
 ```json
 {
-  "schema": "spm.provenance.receipt/v1",
+  "schema": "culva.provenance.receipt/v1",
   "subject": "recall_evidence",
   "outcome": "refused",
   "request_id": "spm_...",

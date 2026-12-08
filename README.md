@@ -1,4 +1,8 @@
-# SPM Documentation Site (docs.spmos.ai)
+# Culva Documentation Site (docs.spmos.ai)
+
+> Hosts in this repository still read `spmos.ai` (api, app, docs): they are
+> the live deployment. They move to `culva.dev` once its DNS is delegated.
+
 
 Static documentation builder: Markdown content + a shared page shell, rendered
 to `dist/` by `build.py`. No JS framework.

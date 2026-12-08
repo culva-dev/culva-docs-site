@@ -1,9 +1,9 @@
 ---
 title: FAQ
-description: Answers about SPM hosting, Local Proxy, MCP, provider billing, memory refusal, evidence, compression, privacy, deletion, and availability.
+description: Answers about Culva hosting, Local Proxy, MCP, provider billing, memory refusal, evidence, compression, privacy, deletion, and availability.
 published: 2026-08-19
 updated: 2026-12-05
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: reference
 schema: FAQPage
 ---
@@ -14,23 +14,23 @@ After this page you can answer the usual questions about connecting to `https://
 
 ## Which integration should I choose?
 
-Use MCP `remember` for explicit memory, the data plane API for direct calls, `spm-ingest` for past sessions, Hosted Provider Proxy for hosted setup, or Local Proxy to keep your key local.
+Use MCP `remember` for explicit memory, the data plane API for direct calls, `culva-ingest` for past sessions, Hosted Provider Proxy for hosted setup, or Local Proxy to keep your key local.
 
 ## Do I need a new provider account?
 
-Keep your provider account and billing. SPM adds memory.
+Keep your provider account and billing. Culva adds memory.
 
 ## Can I reach memory without the proxy?
 
-Use MCP, the data plane API, or `spm-ingest` to reach memory directly. The proxy adds compression.
+Use MCP, the data plane API, or `culva-ingest` to reach memory directly. The proxy adds compression.
 
-## Should I use hosted SPM or Local Proxy?
+## Should I use hosted Culva or Local Proxy?
 
-SPM is hosted. Local Proxy handles credentials and traffic.
+Culva is hosted. Local Proxy handles credentials and traffic.
 
-## What does SPM save?
+## What does Culva save?
 
-SPM saves explicit content and, with automatic capture, eligible messages, replies, and tool results. It excludes reasoning, thinking blocks, tool-call arguments, and partial JSON. Capture is best-effort.
+Culva saves explicit content and, with automatic capture, eligible messages, replies, and tool results. It excludes reasoning, thinking blocks, tool-call arguments, and partial JSON. Capture is best-effort.
 
 ## How do I correct information that changed?
 
@@ -56,9 +56,9 @@ Memory belongs to your tenant, your account's memory boundary, and results are c
 
 You see token savings when older history is shortened. Short chats may show no reduction. Memory is not a lossless archive.
 
-## Is provider billing separate from SPM?
+## Is provider billing separate from Culva?
 
-SPM figures are estimates, not your provider's bill. Your provider bills separately.
+Culva figures are estimates, not your provider's bill. Your provider bills separately.
 
 ## Where do I check what my plan charges?
 
@@ -70,11 +70,11 @@ With Local Proxy, the key stays in protected local configuration and goes direct
 
 ## How do I recognize Local Proxy traffic?
 
-Memory lookups, recall results, and eligible saved text reach SPM. The full provider request goes directly to the provider.
+Memory lookups, recall results, and eligible saved text reach Culva. The full provider request goes directly to the provider.
 
 ## How is the model chosen?
 
-Your client selects the model. SPM routes it through your provider.
+Your client selects the model. Culva routes it through your provider.
 
 ## How do I delete stored data?
 
@@ -86,11 +86,11 @@ Until you clear memory, the deleted ID stays blocked. Use a new ID.
 
 ## How do I diagnose a failing live request?
 
-`spm doctor` checks local configuration, not key scopes, provider credentials, or a complete live request.
+`culva doctor` checks local configuration, not key scopes, provider credentials, or a complete live request.
 
 ## Where are Local Proxy receipts?
 
-Local Proxy exposes per-request `x-spm-*` headers, which identify request receipts. It does not create hosted receipts or dashboard savings views.
+Local Proxy exposes per-request `x-culva-*` headers, which identify request receipts. It does not create hosted receipts or dashboard savings views.
 
 ## Why was a request forwarded unchanged?
 
@@ -98,7 +98,7 @@ Compression may find nothing eligible or prevent removal. Inspect memory, compre
 
 ## Why is a Responses request large?
 
-With `previous_response_id`, reasoning items, or protected tool state, SPM preserves provider history and injects recall at the tail. The receipt shows `bypassed_protected_context` when protected context was bypassed.
+With `previous_response_id`, reasoning items, or protected tool state, Culva preserves provider history and injects recall at the tail. The receipt shows `bypassed_protected_context` when protected context was bypassed.
 
 ## How do I test compression and folding?
 
@@ -109,7 +109,7 @@ Use a multi-turn history whose older exchanges are searchable memory. Do not use
 Run the doctor and read the result.
 
 ```bash
-spm doctor
+culva doctor
 ```
 
 Expected: `pass`.

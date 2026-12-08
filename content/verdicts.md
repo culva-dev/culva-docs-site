@@ -1,9 +1,9 @@
 ---
 title: Interpret recall verdicts
-description: Machine-readable evidence and sufficiency decisions returned by SPM recall.
+description: Machine-readable evidence and sufficiency decisions returned by Culva recall.
 published: 2026-10-30
 updated: 2026-11-29
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 schema: TechArticle
 mode: reference
 ---
@@ -16,7 +16,7 @@ Prerequisite: Save a recall response as `response.json`.
 
 ## Read the status
 
-Read `evidence_decision.status` to determine whether SPM can answer.
+Read `evidence_decision.status` to determine whether Culva can answer.
 
 ```json
 {

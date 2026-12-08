@@ -1,15 +1,15 @@
 ---
 title: MCP tool reference
-description: Parameters, scopes and result shape for the SPM memory and collaboration tools.
+description: Parameters, scopes and result shape for the Culva memory and collaboration tools.
 published: 2026-11-29
 updated: 2026-12-05
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: reference
 ---
 
 # MCP tool reference
 
-After this page you can look up every parameter, scope and result field the SPM tools accept at `https://api.spmos.ai/mcp`.
+After this page you can look up every parameter, scope and result field the Culva tools accept at `https://api.spmos.ai/mcp`.
 
 Connect a client first: [Connect an MCP client](mcp.html).
 

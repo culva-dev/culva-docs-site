@@ -1,17 +1,17 @@
 ---
 title: Connect an MCP client
-description: Connect an MCP client to SPM memory tools for governed remember, recall, read, delete, and status operations.
+description: Connect an MCP client to Culva memory tools for governed remember, recall, read, delete, and status operations.
 published: 2026-08-19
 updated: 2026-12-05
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: how-to
 ---
 
 # Connect an MCP client
 
-After this page, you can connect your MCP client to SPM at `https://api.spmos.ai/mcp` and verify memory operations.
+After this page, you can connect your MCP client to Culva at `https://api.spmos.ai/mcp` and verify memory operations.
 
-Prerequisite: Keep an SPM API key available and store it outside committed configuration.
+Prerequisite: Keep an Culva API key available and store it outside committed configuration.
 
 ## 1. Configure the client
 
@@ -19,23 +19,23 @@ Use the endpoint and bearer token with your MCP client:
 
 ```text
 https://api.spmos.ai/mcp
-Authorization: Bearer spm_live_...
+Authorization: Bearer culva_live_...
 ```
 
-The server is named **SPM**. The aliases `add_memory`, `search_memory`, and `delete_memory` behave exactly like `remember`, `recall`, and `delete`. Your agent keeps its existing model conversation unchanged.
+The server is named **Culva**. The aliases `add_memory`, `search_memory`, and `delete_memory` behave exactly like `remember`, `recall`, and `delete`. Your agent keeps its existing model conversation unchanged.
 
 Codex uses the [official Streamable HTTP configuration](https://developers.openai.com/codex/mcp#streamable-http-servers). Keep the key in the environment, not the file:
 
 ```bash
-export SPM_API_KEY="<your SPM API key>"
+export CULVA_API_KEY="<your Culva API key>"
 ```
 
 Then add the server:
 
 ```toml
-[mcp_servers.spm]
+[mcp_servers.culva]
 url = "https://api.spmos.ai/mcp"
-bearer_token_env_var = "SPM_API_KEY"
+bearer_token_env_var = "CULVA_API_KEY"
 ```
 
 Claude Code and generic MCP JSON use this configuration:
@@ -43,10 +43,10 @@ Claude Code and generic MCP JSON use this configuration:
 ```json
 {
   "mcpServers": {
-    "spm": {
+    "culva": {
       "url": "https://api.spmos.ai/mcp",
       "headers": {
-        "Authorization": "Bearer spm_live_..."
+        "Authorization": "Bearer culva_live_..."
       }
     }
   }
@@ -79,7 +79,7 @@ Run the conformance probe with your own key. It writes a canary in an isolated p
 
 ```bash
 curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
-export SPM_API_KEY=spm_live_...
+export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py           # scorecard
 python3 mcp-conformance.py --json    # CI output, exits 1 on a break
 ```

@@ -7,13 +7,13 @@ page so a developer with three minutes can act.
 ## Audience
 
 Someone who wants their agent to remember things, or someone evaluating whether
-to use SPM. They are not reading the source. They need: what this is, the one
+to use Culva. They are not reading the source. They need: what this is, the one
 thing to do, and where to go next.
 
 ## Shape
 
 1. `# Title` (keep the existing title).
-2. One or two sentences: what this page gets them. No preamble, no "SPM separates...".
+2. One or two sentences: what this page gets them. No preamble, no "Culva separates...".
 3. Then the steps or the short sections, in the order the reader does them.
 4. End with one line pointing at the next page.
 

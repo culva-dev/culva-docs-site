@@ -1,6 +1,6 @@
 # Rulebook: docs.spmos.ai
 
-Scope: `docs-site/content/*.md` in `/mnt/intel/PROJGTU/SPM-Polaris`. Audience: developers connecting an MCP client or a proxy. Every rule below is checkable by reading one page; the check is stated with the rule. Sources: Stripe docs, Notion API quickstart, and Diátaxis, as supplied.
+Scope: `docs-site/content/*.md` in `/mnt/intel/PROJGTU/Culva Ledger`. Audience: developers connecting an MCP client or a proxy. Every rule below is checkable by reading one page; the check is stated with the rule. Sources: Stripe docs, Notion API quickstart, and Diátaxis, as supplied.
 
 A writer who has never seen the site can apply this top to bottom: assign the mode, build the skeleton, run the ten checks, then move the tables.
 
@@ -28,8 +28,8 @@ Diátaxis separates four modes: tutorial (learning by doing), how-to (a goal), r
 
 Pages that should not exist at all:
 
-1. **`faq.md`.** A FAQ is the symptom of missing task pages. Move every entry to its owner (`status` polling → `recall.md`; `spm doctor` → `local-proxy.md` troubleshooting; deleted IDs → `delete-memory.md`), then delete the file. Keep only cross-surface questions that fit nowhere, in a single `troubleshooting.md`.
-2. **The second and third "three ways to use SPM" tables.** `index.md` carries two overlapping tables; `providers.md` carries a third custody table. Keep one chooser on `index.md` and the custody table on `providers.md`; delete the rest.
+1. **`faq.md`.** A FAQ is the symptom of missing task pages. Move every entry to its owner (`status` polling → `recall.md`; `culva doctor` → `local-proxy.md` troubleshooting; deleted IDs → `delete-memory.md`), then delete the file. Keep only cross-surface questions that fit nowhere, in a single `troubleshooting.md`.
+2. **The second and third "three ways to use Culva" tables.** `index.md` carries two overlapping tables; `providers.md` carries a third custody table. Keep one chooser on `index.md` and the custody table on `providers.md`; delete the rest.
 3. **`architecture.md` `## If something fails` table.** Duplicates `proxy-api.md` `## Errors`. One owner: the error reference.
 4. **`mcp.md` `## Health checks`.** One line; fold into `proxy-api.md` `## Health probes`.
 5. **`memory.md` `## Who can see your memory`.** Duplicate of architecture and privacy. Keep one.
@@ -45,7 +45,7 @@ title: <Outcome, verb phrase>
 mode: how-to            # tutorial | how-to | reference | explanation
 ---
 
-# <Verb phrase the reader does: "Connect Claude Code to SPM memory">
+# <Verb phrase the reader does: "Connect Claude Code to Culva memory">
 
 <One sentence: "After this page you can <observable result>, using <artifact> at <endpoint>.">
 
@@ -76,8 +76,8 @@ Expected: `<exact output fragment>`.
 
 **Opening-sentence rule.** The first sentence after the H1 states the finished state, names the artifact and endpoint, uses second person, and is at most 25 words. It contains no product pitch and does not start with the product name. Test: delete it — if the reader can no longer tell what they will have, rewrite it.
 
-Good: "After this page you can connect Claude Code to SPM memory at `https://api.spmos.ai/mcp` and save your first fact." (Notion)
-Bad (current `mcp.md`): "SPM gives your AI assistant explicit tools for saving, finding, reading, and deleting memory."
+Good: "After this page you can connect Claude Code to Culva memory at `https://api.spmos.ai/mcp` and save your first fact." (Notion)
+Bad (current `mcp.md`): "Culva gives your AI assistant explicit tools for saving, finding, reading, and deleting memory."
 
 ---
 
@@ -93,7 +93,7 @@ Each rule is pass/fail on a single page read. Cite the source in review notes.
 6. **Next rule.** Every page ends with `## Next` and one or two links. No Summary, Conclusion, or "In this page we covered". *Check:* last heading. *Source: Notion "Next steps"; Diátaxis.*
 7. **Single-owner rule.** A parameter, header, or error code is defined on exactly one reference page. Task pages mention it in one clause and link to the anchor. *Check:* search the term site-wide; more than one definition is a fail. *Source: Diátaxis; Stripe tutorial/reference split.*
 8. **Table rule.** No table before the first `##`. Tables only for enumerable reference data: fields, scopes, endpoints, error codes. Never for comparing two options inside a how-to — that is prose or a numbered list. *Check:* table position and column headers. *Source: Stripe reference structure.*
-9. **Internal-name rule.** Internal names (`tenant`, `namespace`, `generation`, `memory_state`, `receipt_id`, `x-spm-*`) appear only on reference or explanation pages, and each first use is followed by a gloss of at most 12 words. Code keeps exact spelling. *Check:* grep the term on a task page. *Source: Stripe concept-before-fields ordering.*
+9. **Internal-name rule.** Internal names (`tenant`, `namespace`, `generation`, `memory_state`, `receipt_id`, `x-culva-*`) appear only on reference or explanation pages, and each first use is followed by a gloss of at most 12 words. Code keeps exact spelling. *Check:* grep the term on a task page. *Source: Stripe concept-before-fields ordering.*
 10. **Mode rule.** Front matter declares `mode:`. A page may not hold both a tutorial section and a reference table without a heading that names the switch ("Tool reference"). *Check:* read front matter, then scan headings. *Source: Diátaxis.*
 
 Banned-word check, run over any page: seamless, powerful, robust, cutting-edge, revolutionary, effortless, "in plain terms" unless the preceding sentence contains a field name.
@@ -110,7 +110,7 @@ Banned-word check, run over any page: seamless, powerful, robust, cutting-edge, 
 
 - Reader-typed names (`top_k`, `depth`, `source_id`, `idempotency_key`): reference page, exact spelling, one gloss.
 - Names the reader never types (`tenant`, `namespace`, `generation`): `architecture.md`, one gloss each.
-- Response-only names (`memory_state`, `x-spm-continuity-state`): `proxy-api.md` response section, with the meaning table already there.
+- Response-only names (`memory_state`, `x-culva-continuity-state`): `proxy-api.md` response section, with the meaning table already there.
 
 Add a glossary page mapping internal term → user-facing term ("source" → "saved memory"), and use the user-facing term on task pages.
 

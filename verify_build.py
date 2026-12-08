@@ -150,7 +150,7 @@ def main() -> None:
             defined = term_sets[0].get("hasDefinedTerm", [])
             names = {term.get("name") for term in defined}
             require(
-                {"SPMOS", "SPM", "SPM-Polaris", "SPMOS.ai"} <= names,
+                {"Culva OS", "Culva", "Culva Ledger", "culva.dev"} <= names,
                 f"official-definitions.html: missing defined terms {sorted(names)}",
             )
             require(
@@ -165,7 +165,7 @@ def main() -> None:
             require(
                 "StellarPath Memory Operating System"
                 in json.dumps(defined, ensure_ascii=False),
-                "official-definitions.html: SPMOS expansion missing from term set",
+                "official-definitions.html: Culva OS expansion missing from term set",
             )
 
         titles.add(title)
@@ -218,7 +218,7 @@ def main() -> None:
 
     llms = (DIST / "llms.txt").read_text(encoding="utf-8")
     require("<html" not in llms.lower(), "llms.txt contains HTML")
-    for entity in ("SPM", "SPMOS.ai", "SPM-Polaris", "StellarPath Memory Operating System"):
+    for entity in ("Culva", "culva.dev", "Culva Ledger", "StellarPath Memory Operating System"):
         require(entity in llms, f"llms.txt missing {entity}")
 
     not_found = (DIST / "404.html").read_text(encoding="utf-8")
@@ -232,7 +232,7 @@ def main() -> None:
     require('href="/assets/orbit-favicon-64.webp"' in not_found, "404 optimized favicon missing")
 
     home = (DIST / "index.html").read_text(encoding="utf-8")
-    for entity in ("SPM", "SPMOS.ai", "SPM-Polaris", "StellarPath Memory Operating System"):
+    for entity in ("Culva", "culva.dev", "Culva Ledger", "StellarPath Memory Operating System"):
         require(entity in home, f"index.html missing {entity}")
 
     sidebar_sample = (DIST / "index.html").read_text(encoding="utf-8")

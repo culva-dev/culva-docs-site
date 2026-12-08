@@ -1,15 +1,15 @@
 ---
 title: Correct, rate and promote memory
-description: Use the SPM API to correct sources, record feedback, review lessons, and distill sessions.
+description: Use the Culva API to correct sources, record feedback, review lessons, and distill sessions.
 published: 2026-12-04
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: how-to
 ---
 
 # Correct, rate and promote memory
 
-Use this owner-controlled loop when saved memory is wrong, useful, or ready to share. Correct the source, record feedback, propose a lesson, review it, and promote only what you trust. SPM keeps the steps separate so observed evidence does not become committed guidance without review.
+Use this owner-controlled loop when saved memory is wrong, useful, or ready to share. Correct the source, record feedback, propose a lesson, review it, and promote only what you trust. Culva keeps the steps separate so observed evidence does not become committed guidance without review.
 
 ## The lifecycle at a glance
 
@@ -50,7 +50,7 @@ Use `POST /v2/feedback` to attach an observation to a source:
 }
 ```
 
-SPM records the result under the `feedback` topic. Set `useful` to `false` when the source did not help, and explain why in `note` when a short explanation will help later curation. The note can contain up to 1,000 characters.
+Culva records the result under the `feedback` topic. Set `useful` to `false` when the source did not help, and explain why in `note` when a short explanation will help later curation. The note can contain up to 1,000 characters.
 
 ## 3. Propose a lesson
 
@@ -60,7 +60,7 @@ Use `POST /v2/lessons` to create a pending lesson:
 {
   "text": "Run the staging deployment check before changing Polaris.",
   "partition": "personal",
-  "applies_to": "SPM-Polaris deployments",
+  "applies_to": "Culva Ledger deployments",
   "evidence_ids": ["src_123"],
   "supersedes": ""
 }
@@ -93,7 +93,7 @@ Promote a lesson with `POST /v2/lessons/{source_id}/promote`:
 }
 ```
 
-Promotion marks the lesson as `lesson:verified`. If `target_partition` differs from the lesson's current partition, SPM copies the verified lesson into that partition under a new ID. If you omit it, SPM uses the source partition. The reviewer note is stored with the promoted content.
+Promotion marks the lesson as `lesson:verified`. If `target_partition` differs from the lesson's current partition, Culva copies the verified lesson into that partition under a new ID. If you omit it, Culva uses the source partition. The reviewer note is stored with the promoted content.
 
 Reject a lesson with `POST /v2/lessons/{source_id}/reject`:
 
@@ -132,7 +132,7 @@ Use `POST /v2/sessions/commit` to archive a session as one summary source plus i
 }
 ```
 
-The session ID makes the operation idempotent. Repeating the same session ID does not create another summary. SPM writes one `summary` source and the supplied `user`, `assistant`, or `tool` turns as `transcript` sources.
+The session ID makes the operation idempotent. Repeating the same session ID does not create another summary. Culva writes one `summary` source and the supplied `user`, `assistant`, or `tool` turns as `transcript` sources.
 
 The summary and each turn accept up to 12,000 characters. A commit accepts up to 200 turns. `partition`, `summary`, and `session_id` are required.
 
@@ -160,4 +160,4 @@ Distillation asks the configured extraction model first. If no model is configur
 - Pending, verified, and rejected are separate lesson states.
 - Team partitions provide a destination for promoted lessons. See [Teams, presence and hand-off](teams.html).
 
-SPM does not claim that a correction resolves every conflicting source, that feedback automatically changes ranking, or that distillation finds every useful lesson. Keep the evidence linked, review the scope, and promote only claims an owner can support.
+Culva does not claim that a correction resolves every conflicting source, that feedback automatically changes ranking, or that distillation finds every useful lesson. Keep the evidence linked, review the scope, and promote only claims an owner can support.

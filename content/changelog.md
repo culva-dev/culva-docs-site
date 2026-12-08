@@ -1,9 +1,9 @@
 ---
 title: Changelog
-description: Dated public changes to SPM interfaces, behavior, and supported integration boundaries.
+description: Dated public changes to Culva interfaces, behavior, and supported integration boundaries.
 published: 2026-08-19
 updated: 2026-12-05
-applies_to: SPM public releases
+applies_to: Culva public releases
 mode: reference
 ---
 
@@ -17,7 +17,7 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
 - **The reset page confirms before spending the token,** and survives links opened in another browser or while signed in. Mail scanners no longer leave the human with an expired link.
 - **Six-digit sign-up codes** are the primary verification path; the link remains available.
 - **Edge rate limits** apply before authentication: 120/min on `/v2`, 60/min on OAuth, 30/min on recovery, answered with `429` and `Retry-After`. Plan quotas are unchanged.
-- **CORS is explicit.** Browser calls are allowed only for origins in `SPM_ALLOWED_ORIGINS`, with credentials.
+- **CORS is explicit.** Browser calls are allowed only for origins in `CULVA_ALLOWED_ORIGINS`, with credentials.
 - **Usage and error contracts tightened.** `/v2/usage` reports the month's accepted ingests as `ingest_count` (the 60-second gauge stays under `runtime_quota`), its sampled counts cover the published window, a purge miss answers `200 status="not_found"` with the id in `not_found[]` (no more bare 404), the idempotency key's 8-character floor is in the tool schema, and skill slots accept spaces and non-ASCII names.
 - **Agent records can be deleted.** `DELETE /v2/agents/{actor_id}` (MCP `agent_delete`) removes a finished agent instead of leaving it stale forever.
 - **OAuth tokens are key-bound.** Revoking the authorizing key kills its outstanding tokens, and a malformed bearer value is a `401` rather than a server error.
@@ -31,9 +31,9 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
 - **OAuth for MCP uses RFC 8414 discovery, dynamic registration, authorization code, and PKCE S256.** JWS acceptance and the one-hour reusable bearer token are documented. The token works on `/mcp` and `/v2`.
 - **Recall metering is explicit.** Free plans stop at the monthly allowance with `429 RECALL_LIMIT_EXCEEDED`; paid plans accrue overage. `/v2/usage` reports the count.
 - **The evidence connector and lifecycle webhooks are documented.** Connector reads require a read token while `/verify` remains open for auditors. Webhooks use HMAC signatures and replay handling.
-- **Self-hosting and harness bridges are documented.** SPM Personal runs without a control plane, and OpenViking and CowAgent adapters use the same API.
+- **Self-hosting and harness bridges are documented.** Culva Personal runs without a control plane, and OpenViking and CowAgent adapters use the same API.
 - **TypeScript and LangChain adapters are documented as source-only.**
-- **Released:** SPM Lite `0.1.7` carries the same surfaces on the Personal edition, and `@spmos/spm-mcp` `0.3.1` relays the new tools.
+- **Released:** Culva Lite `0.1.7` carries the same surfaces on the Personal edition, and `@spmos/culva-mcp` `0.3.1` relays the new tools.
 - **Console pages:** Lessons, Skills, Teams, Webhooks, source correction and feedback, a delegate dialog, and the recall allowance meter are live in the console.
 
 ## 2026-11-29
@@ -41,7 +41,7 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
 - **The data plane is public.** `/v2/ingest`, `/v2/recall`, `/v2/sources/read`,
   `/v2/purge` and the rest are reachable on `api.spmos.ai` with an API key. The
   proxy is no longer the only way in. See [Data plane API](data-plane.html).
-- **Transcript capture.** `spm-ingest` reads the Claude Code and Codex
+- **Transcript capture.** `culva-ingest` reads the Claude Code and Codex
   transcripts already on disk, so a session that ran without an integration
   still lands in memory. See [Capture local transcripts](transcripts.html).
 - **Traditional and simplified Chinese compare equal**, as do accented and
@@ -63,7 +63,7 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
   [Data plane API](data-plane.html#read-receipts).
 - **Read credentials carry their provenance inside the signature**, so a
   relabelled credential fails verification. The evidence public keys are
-  published at `/.well-known/spm-evidence-keys.json`; purge certificates are
+  published at `/.well-known/culva-evidence-keys.json`; purge certificates are
   still HMAC-signed by the service.
 
 ## 2026-11-16 — Long-context budget guidance
@@ -210,7 +210,7 @@ definitions, and Technical report. Their earlier URLs no longer resolve.
   memory collections no longer need to rebuild that index during each recall,
   so repeated questions are more predictable.
 - Readiness checks are stricter: Deep recall only uses a memory collection when
-  its saved sources are fully searchable. If processing is still underway, SPM
+  its saved sources are fully searchable. If processing is still underway, Culva
   returns a temporary, retryable unavailable result instead of silently using
   partial evidence.
 - Interrupted memory deletion is safer to retry. Repeating the same deletion
@@ -226,7 +226,7 @@ definitions, and Technical report. Their earlier URLs no longer resolve.
   Custom providers can now accept a manually typed model ID when the upstream
   has no model-list endpoint.
 
-- Published `@spmos/local-proxy@0.1.2`: old tool outputs are now replaced by
+- Published `@culva/local-proxy@0.1.2`: old tool outputs are now replaced by
   short retrievable stubs once safely stored in memory — on all three
   supported protocols, including Anthropic Messages. Tool pairing is never
   broken and prompt-cache breakpoints are never touched.
@@ -271,11 +271,11 @@ definitions, and Technical report. Their earlier URLs no longer resolve.
 
 ## 2026-08-24
 
-- Published `@spmos/local-proxy@0.1.1` to npm: one-command install now ships
-  the continuity contract (`x-spm-continuity-state`, two most recent
+- Published `@culva/local-proxy@0.1.1` to npm: one-command install now ships
+  the continuity contract (`x-culva-continuity-state`, two most recent
   exchanges protected, removal only on proven recall) and the stricter
   capture hygiene (reasoning and tool-argument blocks never become memory).
-- `auto` is now the default recall depth: SPM answers with the bounded fast
+- `auto` is now the default recall depth: Culva answers with the bounded fast
   lookup first and only escalates to deeper multi-round gathering when that
   lookup is not confident enough. A question that clearly names something not
   in memory (for example a marker you never saved) is refused without paying
@@ -285,7 +285,7 @@ definitions, and Technical report. Their earlier URLs no longer resolve.
   selection to the question's complexity, and only sends newly gathered
   evidence in later rounds instead of resending the full catalog.
 - Memory now consolidates related facts into evolving observations. When
-  something changes — a preference, a configuration, a decision — SPM records
+  something changes — a preference, a configuration, a decision — Culva records
   the current state with its provenance and keeps the earlier state as
   history instead of silently overwriting it. Each observation accumulates a
   proof count as more saved facts support it.
@@ -310,7 +310,7 @@ definitions, and Technical report. Their earlier URLs no longer resolve.
 - Added Local Proxy for users who want upstream provider credentials to remain on their own machine.
 - Improved continuity in long conversations and made recalled evidence more focused.
 - Improved provider compatibility, provider and model setup, and usage reporting.
-- Updated the public product identity to **SPM — StellarPath Memory Operating System**.
+- Updated the public product identity to **Culva — StellarPath Memory Operating System**.
 
 ## 2026-08-20
 

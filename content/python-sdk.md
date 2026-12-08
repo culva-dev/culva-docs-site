@@ -1,40 +1,40 @@
 ---
 title: Python SDK
-description: Install and use the pre-release official SPM Python client and its OpenAI and Anthropic drop-in integrations.
+description: Install and use the pre-release official Culva Python client and its OpenAI and Anthropic drop-in integrations.
 published: 2026-10-30
 updated: 2026-12-04
-applies_to: spm-client 0.2.2 pre-release
+applies_to: culva-client 0.2.2 pre-release
 schema: TechArticle
 mode: how-to
 ---
 
 # Install and use the Python SDK
 
-After this page you can call SPM gateway at `https://api.spmos.ai/v1` and memory at `https://api.spmos.ai/mcp` with the Python SDK.
+After this page you can call Culva gateway at `https://api.spmos.ai/v1` and memory at `https://api.spmos.ai/mcp` with the Python SDK.
 
 ## 1. Install the SDK
 
-Get the pre-release client from [VeridicalTech/spm-client](https://github.com/VeridicalTech/spm-client). PyPI is pending.
+Get the pre-release client from [VeridicalTech/culva-client](https://github.com/culva-dev/culva-client). PyPI is pending.
 
 ```bash
-git clone https://github.com/VeridicalTech/spm-client.git
-cd spm-client
+git clone https://github.com/culva-dev/culva-client.git
+cd culva-client
 pip install ".[integrations]"
 ```
 
-There is no public `pip install spm-client` path yet.
+There is no public `pip install culva-client` path yet.
 
 ## 2. Patch an OpenAI or Anthropic client
 
-Patch a client with an SPM key and gateway URL.
+Patch a client with an Culva key and gateway URL.
 
 ```python
 from openai import OpenAI
-from spm_client import patch_openai
+from culva_client import patch_openai
 
 client = patch_openai(
     OpenAI(api_key="sk-upstream"),
-    api_key="spm_live_...",
+    api_key="culva_live_...",
     base_url="https://api.spmos.ai",
 )
 
@@ -48,11 +48,11 @@ For Anthropic clients, patch the client the same way:
 
 ```python
 from anthropic import Anthropic
-from spm_client import patch_anthropic
+from culva_client import patch_anthropic
 
 client = patch_anthropic(
     Anthropic(api_key="sk-ant-upstream"),
-    api_key="spm_live_...",
+    api_key="culva_live_...",
     base_url="https://api.spmos.ai",
 )
 
@@ -67,17 +67,17 @@ Both `https://api.spmos.ai` and `https://api.spmos.ai/v1` work. Provider keys ar
 
 ## 3. Configure one-line OpenAI setup
 
-Set the gateway URL and SPM key in the environment.
+Set the gateway URL and Culva key in the environment.
 
 ```bash
-export SPM_API_KEY=spm_live_...
-export SPM_GATEWAY_URL=https://api.spmos.ai
+export CULVA_API_KEY=culva_live_...
+export CULVA_GATEWAY_URL=https://api.spmos.ai
 ```
 
 Then build the client from the environment:
 
 ```python
-from spm_client import auto
+from culva_client import auto
 
 client = auto()
 ```
@@ -100,17 +100,17 @@ for chunk in stream:
 
 ## 5. Save and recall memory
 
-Gateway and memory are separate. Gateway uses `SpmClient` (the synchronous gateway client) and `ChatSession` (a gateway conversation) on `/v1` and raises `SpmError` (the gateway exception). Memory uses `AsyncSPMMemoryClient` (the asynchronous memory client) on `/mcp` and raises `SPMError` (the memory exception).
+Gateway and memory are separate. Gateway uses `CulvaClient` (the synchronous gateway client) and `ChatSession` (a gateway conversation) on `/v1` and raises `CulvaGatewayError` (the gateway exception). Memory uses `AsyncCulvaMemoryClient` (the asynchronous memory client) on `/mcp` and raises `CulvaError` (the memory exception).
 
 Use memory as an async context manager.
 
 ```python
 import asyncio
-from spm_client import AsyncSPMMemoryClient, SPMConfig
+from culva_client import AsyncCulvaMemoryClient, CulvaConfig
 
 async def main() -> None:
-    config = SPMConfig(api_key="spm_live_...", mcp_url="https://api.spmos.ai/mcp")
-    async with AsyncSPMMemoryClient(config) as memory:
+    config = CulvaConfig(api_key="culva_live_...", mcp_url="https://api.spmos.ai/mcp")
+    async with AsyncCulvaMemoryClient(config) as memory:
         await memory.remember(
             text="The docs-smoke project deploys on Fridays at 16:00 UTC.",
             idempotency_key="docs-smoke-20261117-01",
@@ -140,7 +140,7 @@ pip install ".[dev]"
 python -m pytest client_tests -q
 ```
 
-Do not commit SPM/provider keys. The SDK is not a self-hosted SPM deployment; see [integration boundaries](integrations.html).
+Do not commit Culva/provider keys. The SDK is not a self-hosted Culva deployment; see [integration boundaries](integrations.html).
 
 ## Lifecycle events and exports
 
@@ -153,7 +153,7 @@ Watch the same thing in the console: [Manage keys](https://app.spmos.ai/api) —
 Run the evidence-token check after supplying the token and `published_keys`.
 
 ```python
-from spm_client import verify_evidence_token
+from culva_client import verify_evidence_token
 
 verified = verify_evidence_token(read_token, public_keys=published_keys)
 print(verified.kid, verified.expiry, verified.payload)

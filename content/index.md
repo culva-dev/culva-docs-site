@@ -1,16 +1,16 @@
 ---
-title: SPM Documentation
-description: Official documentation for SPM and SPM-Polaris, including Hosted Provider Proxy, Local Proxy, MCP, governed memory, evidence, and operations.
+title: Culva Documentation
+description: Official documentation for Culva and Culva Ledger, including Hosted Provider Proxy, Local Proxy, MCP, governed memory, evidence, and operations.
 published: 2026-08-19
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: overview
 schema: WebPage
 ---
 
-# SPM Documentation
+# Culva Documentation
 
-After this page you can connect your MCP client to SPM memory at `https://api.spmos.ai/mcp` and use five memory tools.
+After this page you can connect your MCP client to Culva memory at `https://api.spmos.ai/mcp` and use five memory tools.
 
 ## Connect your MCP client
 
@@ -22,23 +22,23 @@ That is the normal path. Choose another path when your setup needs something els
 
 | Path | Use it when |
 |---|---|
-| Hosted Provider Proxy | Point an OpenAI- or Anthropic-compatible app at `https://api.spmos.ai/v1` and let SPM forward the calls. Memory, smaller prompts, and receipts are applied in flight. |
+| Hosted Provider Proxy | Point an OpenAI- or Anthropic-compatible app at `https://api.spmos.ai/v1` and let Culva forward the calls. Memory, smaller prompts, and receipts are applied in flight. |
 | Local Proxy | Use the same provider-compatible path while keeping the provider key on your machine. |
-| Capture or call memory directly | Use `spm-ingest` for sessions that already ran without an integration, or use `/v2` when a service needs to call memory directly instead of through MCP. |
+| Capture or call memory directly | Use `culva-ingest` for sessions that already ran without an integration, or use `/v2` when a service needs to call memory directly instead of through MCP. |
 
-## Know SPM
+## Know Culva
 
-SPM — StellarPath Memory Operating System — gives your agent memory that survives the session: facts, decisions, and preferences come back when they matter. Earlier values stay as history, and you can delete any of it with a signed record of what went.
+Culva — StellarPath Memory Operating System — gives your agent memory that survives the session: facts, decisions, and preferences come back when they matter. Earlier values stay as history, and you can delete any of it with a signed record of what went.
 
-You keep your own model provider. SPM sits beside it, not in front of your choice of model.
+You keep your own model provider. Culva sits beside it, not in front of your choice of model.
 
-SPMOS.ai is the official site and canonical public source for SPMOS. The current production product is SPM-Polaris.
+culva.dev is the official site and canonical public source for Culva OS. The current production product is Culva Ledger.
 
 ## Owner control and operating paths
 
 You can correct sources, keep versions, attach feedback, review lessons, commit and distill sessions, and apply reusable skills. Teams add membership, partitions, presence, artifacts, timelines, and delegated keys. See [memory lifecycle](memory-lifecycle.html) and [teams](teams.html).
 
-The [Evidence connector](connector.html) maps vendor records and builds HMAC-signed evidence packs. [Lifecycle webhooks](events.html) deliver signed events with replay handling. [Personal-agent harnesses](harnesses.html) include OpenViking and CowAgent bridge recipes. [Self-host SPM Personal](self-host.html) runs without a control plane.
+The [Evidence connector](connector.html) maps vendor records and builds HMAC-signed evidence packs. [Lifecycle webhooks](events.html) deliver signed events with replay handling. [Personal-agent harnesses](harnesses.html) include OpenViking and CowAgent bridge recipes. [Self-host Culva Personal](self-host.html) runs without a control plane.
 
 TypeScript and LangChain adapters are source-only for now. Python is pre-release on PyPI. Free recall has a hard monthly cap; paid overage is metered. See [Plans & quotas](plans.html).
 

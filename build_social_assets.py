@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build social-media brand assets from the official SPM logo files.
+"""Build social-media brand assets from the official Culva logo files.
 
 Run with a Python environment that provides Pillow. The static site build uses
 the generated PNG files and does not invoke this script.

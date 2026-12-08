@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SPM documentation site (static, no JS framework).
+"""Build the Culva documentation site (static, no JS framework).
 
     docs-site/.venv/bin/python docs-site/build.py
 
@@ -33,9 +33,9 @@ TEMPLATE = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
 NOT_FOUND_TEMPLATE = (ROOT / "templates" / "404.html").read_text(encoding="utf-8")
 DIST = ROOT / "dist"
 SITE_URL = "https://docs.spmos.ai"
-SITE_NAME = "SPM Documentation"
+SITE_NAME = "Culva Documentation"
 SYSTEM_NAME = "StellarPath Memory Operating System"
-PRODUCT_NAME = "SPM"
+PRODUCT_NAME = "Culva"
 PRODUCT_VERSION = ""
 PRODUCT_RELEASE = PRODUCT_NAME
 SOCIAL_IMAGE = "https://docs.spmos.ai/assets/orbit-light-transparent.png"
@@ -52,7 +52,7 @@ PAGES = [
     ("integrations", "Start", "Choose an integration"),
     ("authentication", "Start", "Authentication & API keys"),
     ("plans", "Start", "Plans & quotas"),
-    ("self-host", "Start", "Self-host SPM Personal"),
+    ("self-host", "Start", "Self-host Culva Personal"),
     ("memory", "Guides", "Your memory"),
     ("memory-lifecycle", "Guides", "Correct, rate and promote memory"),
     ("teams", "Guides", "Teams, presence and hand-off"),
@@ -72,7 +72,7 @@ PAGES = [
     ("proxy-api", "Guides", "Provider proxy API"),
     ("proxy-behavior", "Guides", "Proxy behavior & safety"),
     ("best-practices", "Guides", "Best practices"),
-    ("architecture", "Reference", "How SPM works"),
+    ("architecture", "Reference", "How Culva works"),
     ("security", "Reference", "Security"),
     ("faq", "Reference", "FAQ"),
     ("changelog", "Reference", "Changelog"),
@@ -182,7 +182,7 @@ def structured_data(slug: str, metadata: dict[str, str], body_html: str) -> str:
             sys.exit(f"{slug}: FAQPage schema requires question-and-answer sections")
         page["mainEntity"] = questions
     breadcrumbs = [
-        {"@type": "ListItem", "position": 1, "name": "SPM Documentation", "item": f"{SITE_URL}/"}
+        {"@type": "ListItem", "position": 1, "name": "Culva Documentation", "item": f"{SITE_URL}/"}
     ]
     if slug != "index":
         breadcrumbs.append(
@@ -334,10 +334,10 @@ def write_machine_files(pages: list[tuple[str, dict[str, str]]]) -> None:
         encoding="utf-8",
     )
     (DIST / "llms.txt").write_text(
-        "# SPM Documentation\n\n"
-        "> Official technical documentation for SPMOS, the StellarPath Memory Operating System.\n\n"
-        "SPM-Polaris is the current production SPMOS product: a provider proxy with governed long-term memory for AI agents.\n"
-        "SPMOS.ai is the official website and canonical public source of SPMOS. SPM is the approved short form of SPMOS, not a separate product or entity.\n\n"
+        "# Culva Documentation\n\n"
+        "> Official technical documentation for Culva OS, the StellarPath Memory Operating System.\n\n"
+        "Culva Ledger is the current production Culva OS product: a provider proxy with governed long-term memory for AI agents.\n"
+        "culva.dev is the official website and canonical public source of Culva OS. Culva is the approved short form of Culva OS, not a separate product or entity.\n\n"
         "## Primary pages\n\n"
         + "\n".join(
             f"- [{metadata['title']}]({canonical_url(slug)}): {metadata['description']}"

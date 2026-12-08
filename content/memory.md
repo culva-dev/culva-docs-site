@@ -1,9 +1,9 @@
 ---
 title: Understand your memory
-description: How SPM writes, retrieves, admits, reads, and deletes memory with provenance, evidence gates, scopes, and verifiable lifecycle controls.
+description: How Culva writes, retrieves, admits, reads, and deletes memory with provenance, evidence gates, scopes, and verifiable lifecycle controls.
 published: 2026-08-19
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: explanation
 ---
 
@@ -17,9 +17,9 @@ Memory enters in three ways:
 
 - Your agent calls MCP `remember`, your service calls `POST /v2/ingest`, or you add a source in the console.
 - Hosted Provider Proxy or Local Proxy captures eligible user messages, visible assistant replies, and supported tool-result text when your capture policy allows it.
-- `spm-ingest` reads transcripts already written by Claude Code or Codex. See [Capture local transcripts](transcripts.html).
+- `culva-ingest` reads transcripts already written by Claude Code or Codex. See [Capture local transcripts](transcripts.html).
 
-SPM never saves model reasoning or thinking blocks, tool-call arguments, partial streamed JSON, or signatures. Those belong to the provider protocol.
+Culva never saves model reasoning or thinking blocks, tool-call arguments, partial streamed JSON, or signatures. Those belong to the provider protocol.
 
 Saving the same content twice does not create duplicates. Re-saving a changed document processes only changed parts. If saving is unavailable, the model request may continue, but critical facts are not guaranteed to retry. Save them with `remember` and check readiness.
 
@@ -27,13 +27,13 @@ MCP `remember`, the console, and the direct API create **committed** memory. Pro
 
 ## Understand memory changes
 
-SPM can consolidate related facts into **observations**. An observation may connect a changed fact to earlier facts. It records a proof count: distinct saved facts supporting it. Deleting its backing sources removes or retires the derived memory.
+Culva can consolidate related facts into **observations**. An observation may connect a changed fact to earlier facts. It records a proof count: distinct saved facts supporting it. Deleting its backing sources removes or retires the derived memory.
 
 ## Ask one focused question
 
 Ask in natural language and name one fact with its important qualifiers. For example: “What deployment checks are required before changing the Polaris project?” See [Best practices](best-practices.html#ask-one-focused-recall-question).
 
-SPM returns saved evidence with references to the original text. When none qualifies, it returns an explicit no-evidence result. Check `evidence_decision.status`, the evidence decision status field, and `why_no_answer`, the reason no answer was returned. A refusal does not prove the fact was never saved. See [Recall verdicts](verdicts.html).
+Culva returns saved evidence with references to the original text. When none qualifies, it returns an explicit no-evidence result. Check `evidence_decision.status`, the evidence decision status field, and `why_no_answer`, the reason no answer was returned. A refusal does not prove the fact was never saved. See [Recall verdicts](verdicts.html).
 
 Recall depth uses [`depth`](mcp-tools.html#parameters) and defaults to `auto`.
 
@@ -47,7 +47,7 @@ Recall results include short-lived [`read_tokens[]`](mcp-tools.html#parameters) 
 
 - **One memory:** Use MCP `delete` or the console. The memory and derived data are removed; repeating the deletion returns the original result.
 - **All memory:** Use console **Clear memory**. Active memory is wiped and verified absent.
-- **Your account:** Use console **Close account**. SPM runs the tracked deletion workflow, including credential revocation.
+- **Your account:** Use console **Close account**. Culva runs the tracked deletion workflow, including credential revocation.
 
 A deleted source ID cannot be reused until you clear memory. Each completed purge produces a signed receipt. Deletion removes active memory; older backups age out on their normal retention schedule.
 
@@ -57,7 +57,7 @@ Only your account can receive your memory. A degraded lookup fails openly or ret
 
 A [namespace](architecture.html#understand-memory-and-compression) scopes stored memory. Clearing memory starts a new memory generation and retires the old source IDs, so a deleted ID cannot come back.
 
-For several end users, use a stable [`user_partition`](mcp-tools.html#parameters) with one SPM key. The key needs `memory:partition`; it travels through `remember`, `recall`, and `read`. MCP `status` and `delete` do not accept `user_partition`; use source IDs instead.
+For several end users, use a stable [`user_partition`](mcp-tools.html#parameters) with one Culva key. The key needs `memory:partition`; it travels through `remember`, `recall`, and `read`. MCP `status` and `delete` do not accept `user_partition`; use source IDs instead.
 
 Partition selection is not authentication. Your application must authorize partition and source-ID access and protect its application key. An omitted partition uses the tenant’s default space, where the tenant is the account boundary. Use opaque stable IDs such as application user UUIDs, not secrets or mutable display names.
 

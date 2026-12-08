@@ -1,19 +1,19 @@
 ---
-title: Apply SPM memory practices
-description: Practical guidance for reliable, useful, and safe SPM memory, including how to phrase recall questions.
+title: Apply Culva memory practices
+description: Practical guidance for reliable, useful, and safe Culva memory, including how to phrase recall questions.
 published: 2026-09-04
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: how-to
 ---
 
-# Apply SPM memory practices
+# Apply Culva memory practices
 
 After this page you can save, ask and verify memory through `https://api.spmos.ai/mcp` without wasting recall seats.
 
 Prerequisite: Configure an MCP client or a compatible proxy.
 
-1. Save durable facts before asking SPM to recall them.
+1. Save durable facts before asking Culva to recall them.
 
 ## Save useful memory
 
@@ -26,7 +26,7 @@ Use `remember` for a fact that a future session should find. Make it specific, a
 Example payload:
 
     {
-      "text": "For the Polaris project, run focused tests before a full suite.",
+      "text": "For the Ledger project, run focused tests before a full suite.",
       "topic": "polaris-workflow",
       "idempotency_key": "polaris-change-policy-2026-09"
     }
@@ -41,14 +41,14 @@ When a decision changes, save the new state and explain the scope of the old one
 
 A good `recall` names one fact, its subject, and the condition that affects the answer. Split multi-part work into one recall per premise.
 
-- Good: “What deployment checks are required before changing the Polaris project?”
-- Too broad: “Tell me about the Polaris project.”
+- Good: “What deployment checks are required before changing the Ledger project?”
+- Too broad: “Tell me about the Ledger project.”
 - Too narrow: `deployment checks`
 - Two intents: “What checks are required before changing Polaris, and who approved the budget?”
 
 Do not add padding such as “Please tell me.” Ask in the language used to save the memory when possible. Use a small [`top_k`](mcp-tools.html#parameters) for simple questions and increase it only when several facts are needed.
 
-SPM may refuse with `unknown` when there is nothing to judge, or `insufficient` when candidates do not prove the claim. Treat that as a useful result, not as permission to guess. If a compound recall refuses, split it before broadening it.
+Culva may refuse with `unknown` when there is nothing to judge, or `insufficient` when candidates do not prove the claim. Treat that as a useful result, not as permission to guess. If a compound recall refuses, split it before broadening it.
 
 ## Choose an interface
 
@@ -62,9 +62,9 @@ Use **MCP** when your agent can call tools directly:
 
 The usual path is `recall`, then `read`. Pass returned [`read_tokens[]`](mcp-tools.html#parameters) or [`source_ids[]`](mcp-tools.html#parameters) exactly as returned. Do not invent identifiers. Send read tokens as an array, batch them when possible, and call `read` soon because tokens are short-lived. Treat expired or invalid tokens as `not_found`.
 
-Use **Hosted Provider Proxy** when an OpenAI- or Anthropic-compatible application already has a model endpoint. Keep the application credential and SPM credential separate. Inspect the request receipt when comparing cost or latency.
+Use **Hosted Provider Proxy** when an OpenAI- or Anthropic-compatible application already has a model endpoint. Keep the application credential and Culva credential separate. Inspect the request receipt when comparing cost or latency.
 
-Use **Local Proxy** when the provider credential must stay on your machine. It is a credential-custody option, not an offline memory database; lookup and eligible saved text still use hosted SPM.
+Use **Local Proxy** when the provider credential must stay on your machine. It is a credential-custody option, not an offline memory database; lookup and eligible saved text still use hosted Culva.
 
 ## Keep context small
 
@@ -86,9 +86,9 @@ Use `read` when you need exact wording, resolve ambiguity, or need an audit trai
 
 ## Protect users and credentials
 
-Use separate namespaces and credentials for different users. Never rely on a prompt instruction for isolation. Store SPM keys in a secret manager or protected environment variable. Do not commit keys, read tokens, or full source text to Git, tickets, or logs. Use separate keys for development, evaluation, and production, and grant only the scopes a client needs: `memory:read`, `memory:write`, or deletion.
+Use separate namespaces and credentials for different users. Never rely on a prompt instruction for isolation. Store Culva keys in a secret manager or protected environment variable. Do not commit keys, read tokens, or full source text to Git, tickets, or logs. Use separate keys for development, evaluation, and production, and grant only the scopes a client needs: `memory:read`, `memory:write`, or deletion.
 
-For an application serving many people, one SPM key can route each person with [`user_partition`](mcp-tools.html#parameters). Enable `memory:partition` and pass the same partition on every `remember`, `recall`, and `read` call:
+For an application serving many people, one Culva key can route each person with [`user_partition`](mcp-tools.html#parameters). Enable `memory:partition` and pass the same partition on every `remember`, `recall`, and `read` call:
 
 ```json
 {
@@ -119,7 +119,7 @@ For long-running agents, use reusable delegated keys only with the narrowest sco
 Watch the same thing in the console: [Recall playground](https://app.spmos.ai/recall) — sign in with the same account.
 
 ```bash
-spm doctor
+culva doctor
 ```
 
 Expected: `ready`.

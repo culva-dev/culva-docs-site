@@ -1,17 +1,17 @@
 ---
-title: Connect your agent to SPM memory
-description: Save and recall a fact through the SPM Hosted Provider Proxy.
+title: Connect your agent to Culva memory
+description: Save and recall a fact through the Culva Hosted Provider Proxy.
 published: 2026-08-19
 updated: 2026-12-04
-applies_to: SPM-Polaris
+applies_to: Culva Ledger
 mode: tutorial
 ---
 
-# Connect your agent to SPM memory
+# Connect your agent to Culva memory
 
 After this page you can save and recall a fact through the Hosted Provider Proxy at `https://api.spmos.ai/v1`.
 
-Prerequisite: Create an SPM API key with `memory:read`, `memory:write`, and `gateway:invoke`.
+Prerequisite: Create an Culva API key with `memory:read`, `memory:write`, and `gateway:invoke`.
 
 ## 1. Create a key
 
@@ -21,14 +21,14 @@ Add `memory:delete` only if the agent should delete memories. For one key across
 
 ## 2. Connect your agent
 
-In the console, open **Settings → Providers**, add your provider and models, then point your client at SPM:
+In the console, open **Settings → Providers**, add your provider and models, then point your client at Culva:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.spmos.ai/v1",
-    api_key="spm_live_...",
+    api_key="culva_live_...",
 )
 
 response = client.chat.completions.create(
@@ -38,7 +38,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-The console pre-selects `gateway:invoke`, the permission to send model requests through SPM.
+The console pre-selects `gateway:invoke`, the permission to send model requests through Culva.
 
 ## 3. Save a fact
 
@@ -60,7 +60,7 @@ The conformance probe does the same round trip, checks the verdicts, and cleans 
 
 ```bash
 curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
-export SPM_API_KEY=spm_live_...
+export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py
 ```
 
@@ -78,7 +78,7 @@ Run the conformance check:
 
 ```bash
 curl -fsSLO https://docs.spmos.ai/assets/mcp-conformance.py
-export SPM_API_KEY=spm_live_...
+export CULVA_API_KEY=culva_live_...
 python3 mcp-conformance.py
 ```
 

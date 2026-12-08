@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SPM MCP conformance check — verify a key against the hosted server in ~60s.
+"""Culva MCP conformance check — verify a key against the hosted server in ~60s.
 
 Sales/onboarding artifact as much as a test: it exercises the full contract an
 agent depends on (auth, tool surface, idempotent writes, readiness, recall,
 provenance read, deletion) and then checks that the verdict fields do not
 contradict each other.
 
-    export SPM_API_KEY=spm_live_...
+    export CULVA_API_KEY=culva_live_...
     python3 tools/mcp/conformance.py            # human scorecard
     python3 tools/mcp/conformance.py --json     # CI / machine output
 
@@ -108,7 +108,7 @@ class Scorecard:
 
     def render(self, url: str) -> str:
         width = max(len(str(row["check"])) for row in self.rows)
-        lines = [f"SPM MCP conformance - {url}", ""]
+        lines = [f"Culva MCP conformance - {url}", ""]
         for row in self.rows:
             if row["kind"] == "observation":
                 mark = "OK  " if row["ok"] else "INFO"
@@ -140,7 +140,7 @@ def run(url: str, key: str, keep: bool) -> Scorecard:
             {
                 "protocolVersion": "2025-06-18",
                 "capabilities": {},
-                "clientInfo": {"name": "spm-conformance", "version": "1"},
+                "clientInfo": {"name": "culva-conformance", "version": "1"},
             },
         )
         server = (document.get("result") or {}).get("serverInfo") or {}
@@ -221,7 +221,7 @@ def run(url: str, key: str, keep: bool) -> Scorecard:
 
         # Capability observation, not a contract check: a paraphrase of the same
         # fact is the natural way an agent asks. Today the support gate refuses
-        # it in both depths (bd SPM-Polaris-<pending>), so it is reported
+        # it in both depths (bd Culva Ledger-<pending>), so it is reported
         # without failing the run until the recall gate is measured and fixed.
         for label, probe_question in (
             ("natural question (paraphrase)", "Who owns escalation and what is the rotation code?"),
@@ -266,15 +266,15 @@ def run(url: str, key: str, keep: bool) -> Scorecard:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify an SPM key against the hosted MCP server.")
-    parser.add_argument("--url", default=os.environ.get("SPM_MCP_URL", DEFAULT_URL))
+    parser = argparse.ArgumentParser(description="Verify an Culva key against the hosted MCP server.")
+    parser.add_argument("--url", default=os.environ.get("CULVA_MCP_URL", DEFAULT_URL))
     parser.add_argument("--json", action="store_true", help="machine-readable result")
     parser.add_argument("--keep", action="store_true", help="leave the canary memory in place")
     args = parser.parse_args()
 
-    key = os.environ.get("SPM_API_KEY", "").strip()
+    key = os.environ.get("CULVA_API_KEY", "").strip()
     if not key:
-        print("SPM_API_KEY is not set", file=sys.stderr)
+        print("CULVA_API_KEY is not set", file=sys.stderr)
         return 2
 
     card = run(args.url, key, args.keep)
