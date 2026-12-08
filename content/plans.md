@@ -13,7 +13,7 @@ After this page you can check your limits and charges in Billing at `https://app
 
 ## Compare plans
 
-Confirm price and availability in **Billing** before buying.
+Confirm price and availability in **Billing** before buying. The hosted service is in private alpha: these plans are the published allowances, not a generally available price list.
 
 | | Free | Starter | Growth | Enterprise |
 |---|---|---|---|---|
