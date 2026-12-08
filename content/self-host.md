@@ -9,7 +9,7 @@ mode: how-to
 
 # Self-host Culva Personal
 
-Use Culva Personal when you want a local memory service for one owner or project. It runs on your machine, keeps its ports on loopback, and does not use a hosted control plane or an external model for extraction. It is a working slice, not a full hosted-account replacement.
+Culva Personal is the self-hosted edition of Culva Ledger. Use it when you want a local memory service for one owner or project. It runs on your machine, keeps its ports on loopback, and does not use a hosted control plane or an external model for extraction. It is a working slice, not a full hosted-account replacement.
 
 ## Included components
 
@@ -21,40 +21,41 @@ Embeddings use the local ONNX `bge-small-zh-v1.5` model. The model has 512 dimen
 
 ## Install and start
 
-The CLI is `culva-local`. Run it from a checkout that contains the Personal compose file, or set `CULVA_COMPOSE_FILE` to that file.
+The CLI is `bin/culva-local`, run from the culva-lite checkout, which carries the compose file. `bin/culva-local` keeps state and exported bundles in `./data`, the only mounted directory.
 
 ```bash
-culva-local init
-culva-local up
-culva-local doctor
+git clone https://github.com/culva-dev/culva-lite && cd culva-lite
+bin/culva-local init
+bin/culva-local up
+bin/culva-local doctor
 ```
 
-`init` writes a private environment file and local state at `~/.culva/local.json`. It keeps existing secrets when state already exists. `up` starts the separate Personal compose stack. `doctor` checks the API and embedding health endpoints.
+`init` writes a private environment file and local state at `./data/local.json`. It keeps existing secrets when state already exists. `up` starts the separate Personal compose stack. `doctor` checks the API and embedding health endpoints.
 
-The API defaults to `http://127.0.0.1:18000` from a checkout. The published image-only package maps host port `CULVA_PORT` (default `8790`) instead. Set `CULVA_LOCAL_BASE_URL` before `init` when the API uses another address.
+The API listens on host port `CULVA_PORT` (default `8790`). A checkout of the core package instead defaults to `18000`. Set `CULVA_LOCAL_BASE_URL` before `init` when the API uses another address.
 
 All published host ports bind to `127.0.0.1`. This protects the default from direct network access, but it is not authentication. Do not publish `/local` through a proxy unless that proxy adds its own authentication.
 
 ## Use memory from the CLI
 
 ```bash
-culva-local remember "Our deploy window is Friday at 16:00 UTC."
-culva-local recall "When is the deploy window?"
-culva-local forget <source_id>
-culva-local wipe
+bin/culva-local remember "Our deploy window is Friday at 16:00 UTC."
+bin/culva-local recall "When is the deploy window?"
+bin/culva-local forget <source_id>
+bin/culva-local wipe
 ```
 
 `recall` exits with status 0 only when `gate_reason=passed`. Any other gate reason is an abstention, so scripts can fail closed instead of treating an unknown answer as success. `forget` purges one source. `wipe` purges the selected partition and advances its generation fence, so old source IDs and read tokens stop resolving to the cleared data.
 
 The remaining commands cover local operations:
 
-- `culva-local export ./bundle` writes a checksummed JSONL bundle.
-- `culva-local import ./bundle --partition repo-other` verifies checksums before loading data.
-- `culva-local reindex` re-ingests sources under the current embedding space.
-- `culva-local mcp` starts the stdio MCP server for clients such as Claude Code or Cursor.
-- Read `base_url` and `internal_token` from `~/.culva/local.json` when an npm shim needs the HTTP endpoint; `init` writes both.
+- `bin/culva-local export ./bundle` writes a checksummed JSONL bundle.
+- `bin/culva-local import ./bundle --partition repo-other` verifies checksums before loading data.
+- `bin/culva-local reindex` re-ingests sources under the current embedding space.
+- `bin/culva-local mcp` starts the stdio MCP server for clients such as Claude Code or Cursor.
+- Read `base_url` and `internal_token` from `./data/local.json` when an npm shim needs the HTTP endpoint; `init` writes both.
 
-The API also exposes `/mcp` for HTTP-only clients. The stdio adapter reads `~/.culva/local.json`; set `CULVA_LOCAL_STATE` to use another state file.
+The API also exposes `/mcp` for HTTP-only clients. The stdio adapter reads `./data/local.json`; set `CULVA_LOCAL_STATE` to use another state file.
 
 ## How local mode differs from hosted Culva
 
@@ -69,14 +70,14 @@ For HTTP authentication details and key scope guidance, see [Authentication](aut
 Release images are published as digest-pinned tags:
 
 ```text
-ghcr.io/veridicaltech/culva-personal:<tag>
-ghcr.io/veridicaltech/culva-personal-embed:<tag>
+ghcr.io/culva-dev/culva-personal:<tag>
+ghcr.io/culva-dev/culva-personal-embed:<tag>
 ```
 
 The multi-architecture images do not include `arm64` yet. Deployment assets and the Umbrel package are in the public [culva-lite repository](https://github.com/culva-dev/culva-lite). The image-only compose file is its source copy.
 
 The Personal edition has no account teardown across generations and no Personal-edition license yet. Its vector store uses Postgres with pgvector. The span index is still a no-op, and paraphrases without a shared term may refuse. Local mode is not a guarantee of hosted-quality recall.
 
-Run `scripts/personal_acceptance.sh` to check positive and negative recall, restart behavior, export/import, and purge against a throwaway partition. It removes the stack afterward unless you set `KEEP=1`.
+Run `personal_acceptance.sh` to check positive and negative recall, restart behavior, export/import, and purge against a throwaway partition. It removes the stack afterward unless you set `KEEP=1`.
 
 For a local agent that owns channels and scheduling, see [Personal-agent harnesses](harnesses.html). Culva supplies the memory boundary; the harness supplies the agent experience.

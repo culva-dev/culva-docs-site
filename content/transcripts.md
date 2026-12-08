@@ -15,10 +15,10 @@ Prerequisite: Install the package and set `CULVA_API_KEY` before sending transcr
 
 ## Install and run
 
-The command ships with the package. Run a dry-run first, then send the windows:
+The command ships with the core package, which is not on PyPI yet: install it from your checkout or the unpacked release tarball. Run a dry-run first, then send the windows:
 
 ```bash
-pip install culva-maverick
+pip install .
 export CULVA_API_KEY=culva_live_...
 culva-ingest --dry-run            # show what would be sent
 culva-ingest                      # send it

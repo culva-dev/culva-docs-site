@@ -35,7 +35,7 @@ Keep the provider credential and request hop on your machine. The credential sta
 
 The Culva API key and eligible query or memory content still reach hosted Culva unless memory mode is disabled. This is not fully local, offline, or self-hosted, and creates no hosted gateway receipts or token accounting.
 
-See the [Local Proxy setup guide](local-proxy.html), [source code](https://github.com/culva-dev/culva-local-proxy), and [npm package](https://www.npmjs.com/package/@culva/local-proxy).
+See the [Local Proxy setup guide](local-proxy.html), [source code](https://github.com/culva-dev/culva-local-proxy), and [npm package](https://www.npmjs.com/package/@spmos/local-proxy).
 
 ## Use MCP
 

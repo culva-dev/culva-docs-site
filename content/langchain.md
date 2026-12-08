@@ -14,11 +14,10 @@ Use the LangChain adapter when a LangChain application should recall Culva memor
 
 ## Install from source
 
-Clone Culva Ledger and install the adapter directory. Install your LangChain packages in the same environment.
+The adapter ships inside the Culva core repository, which is not public. Clone your own checkout or unpack the release tarball, then install the adapter directory. Install your LangChain packages in the same environment.
 
 ```bash
-git clone https://github.com/culva-dev/Culva Ledger.git
-cd Culva Ledger/sdk/langchain
+cd sdk/langchain   # from the core checkout or the unpacked tarball
 pip install -e .
 ```
 

@@ -3,20 +3,20 @@ title: Install and run the local proxy
 description: Install and operate the Culva Local Proxy while keeping the provider credential and provider traffic on a machine you control.
 published: 2026-08-21
 updated: 2026-11-29
-applies_to: Culva Ledger and @culva/local-proxy 0.1.x
+applies_to: Culva Ledger and @spmos/local-proxy 0.1.x
 mode: how-to
 ---
 
 # Install and run the local proxy
 
-After this page, you can run `@culva/local-proxy` at `http://127.0.0.1:8765` and route model requests through it.
+After this page, you can run `@spmos/local-proxy` at `http://127.0.0.1:8765` and route model requests through it.
 
 ## Install the proxy
 
 Install the current release, configure it, check the local configuration, and start the foreground process.
 
 ```bash
-npm install --global @culva/local-proxy@0.1.5
+npm install --global @spmos/local-proxy@0.1.5
 culva setup
 culva doctor
 culva start

@@ -234,6 +234,13 @@ def main() -> None:
     home = (DIST / "index.html").read_text(encoding="utf-8")
     for entity in ("Culva", "culva.dev", "Culva Ledger", "StellarPath Memory Operating System"):
         require(entity in home, f"index.html missing {entity}")
+    require("release candidate" in home, "index.html missing release candidate positioning")
+
+    architecture = (DIST / "architecture.html").read_text(encoding="utf-8")
+    require(
+        "release candidate" in architecture,
+        "architecture.html missing release candidate positioning",
+    )
 
     sidebar_sample = (DIST / "index.html").read_text(encoding="utf-8")
     require('<p class="nav-section">Legal</p>' in sidebar_sample, "Legal sidebar section missing")

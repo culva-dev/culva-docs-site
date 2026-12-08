@@ -59,7 +59,7 @@ Deleting removes active memory and verifies removal. **Clear memory** resets sto
 |---|---|
 | Culva OS | StellarPath Memory Operating System, the governed long-term-memory system and the master brand. |
 | Culva | The approved short form of Culva OS. Not a separate product or entity. |
-| Culva Ledger | The current production Culva OS product. |
+| Culva Ledger | The Culva OS product for agent memory: an evidence gate that fails closed, portable evidence, and handoff between sessions and agents. The current release is a self-hosted release candidate. |
 | culva.dev | The official website and canonical public source of Culva OS. |
 
 These names are related but not interchangeable.

@@ -14,11 +14,10 @@ Use the TypeScript client when a Node.js service needs typed calls to the Culva 
 
 ## Install from source
 
-Clone the Culva Ledger repository, then install dependencies in the TypeScript SDK directory. Build it before importing the compiled package.
+The client ships inside the Culva core repository, which is not public. Clone your own checkout or unpack the release tarball, then install dependencies in the TypeScript SDK directory. Build it before importing the compiled package.
 
 ```bash
-git clone https://github.com/culva-dev/Culva Ledger.git
-cd Culva Ledger/sdk/typescript
+cd sdk/typescript   # from the core checkout or the unpacked tarball
 npm install
 npm run build
 ```

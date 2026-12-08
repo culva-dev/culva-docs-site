@@ -33,7 +33,7 @@ After this page you can look up dated changes to `https://api.spmos.ai` and the 
 - **The evidence connector and lifecycle webhooks are documented.** Connector reads require a read token while `/verify` remains open for auditors. Webhooks use HMAC signatures and replay handling.
 - **Self-hosting and harness bridges are documented.** Culva Personal runs without a control plane, and OpenViking and CowAgent adapters use the same API.
 - **TypeScript and LangChain adapters are documented as source-only.**
-- **Released:** Culva Lite `0.1.7` carries the same surfaces on the Personal edition, and `@spmos/culva-mcp` `0.3.1` relays the new tools.
+- **Released:** Culva Lite `0.1.7` carries the same surfaces on the Personal edition, and `@spmos/spm-mcp` `0.3.1` relays the new tools.
 - **Console pages:** Lessons, Skills, Teams, Webhooks, source correction and feedback, a delegate dialog, and the recall allowance meter are live in the console.
 
 ## 2026-11-29
